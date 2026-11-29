@@ -2,6 +2,7 @@ import site from '../content/site.json';
 import lists from '../content/lists.json';
 import recipes from '../content/recipes.json';
 import naver from '../content/naver.json';
+const SHOW_NAVER = false;
 import { RecipeCard } from '../components/RecipeBits';
 import { SECTIONS } from '../components/Collection';
 import { LangToggle, NavEffects } from '../components/LangProvider';
@@ -204,7 +205,8 @@ export default function Page() {
         )}
 
         {/* 네이버 블로그 최신 글 — 빌드 때 RSS로 가져옴 (scripts/sync-notion.mjs) */}
-        {naver.items.length > 0 && (
+        {/* 미리보기 확인 전까지 숨김: 확인 후 SHOW_NAVER 조건을 지운다 */}
+        {SHOW_NAVER && naver.items.length > 0 && (
           <section className="naver wrap" id="naver">
             <div className="center">
               <p className="eyebrow em"><T kr="네이버 블로그" en="Naver Blog" /></p>
