@@ -256,12 +256,13 @@ async function main() {
     recipes = [];
     for (const r of rows) {
       const p = r.properties; if (!chk(p['홈페이지 공개'])) continue;
+      if (sel(p['공개 확인']) === '확인 전') continue; // 선생님 자료 등 확인이 끝나지 않은 글은 올리지 않음
       const id = r.id.replace(/-/g, '').slice(0, 10);
       const title = text(p['요리명']);
       const body = await recipeBody(r.id, 'rc-' + id);
       const cover = (await saveFile(p['대표 사진'], 'rc-' + id + '-cover')) || body.find((x) => x.t === 'img')?.src || null;
       recipes.push({
-        slug: id, title, region: sel(p['지역']),
+        slug: id, title, kind: sel(p['글 종류']) || '레시피', region: sel(p['지역']),
         seasons: (p['계절']?.multi_select || []).map((o) => o.name),
         ingredients: (p['주재료']?.multi_select || []).map((o) => o.name),
         intro: text(p['한 줄 소개']), learnedFrom: text(p['배운 곳·사람']),

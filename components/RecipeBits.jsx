@@ -25,7 +25,7 @@ export function SubNav() {
 
 export const Meta = ({ r }) => (
   <p className="rc-meta">
-    {[r.region, (r.seasons || []).join(' · '), r.date].filter(Boolean).map((x) => <span key={x}>{x}</span>)}
+    {[r.kind && r.kind !== '레시피' ? r.kind : '', r.region, (r.seasons || []).join(' · '), r.date].filter(Boolean).map((x) => <span key={x}>{x}</span>)}
   </p>
 );
 
