@@ -18,6 +18,7 @@ const DB = {
   dishes: 'd3e9418b-c6ef-408b-96bf-32dd377c6002',
   events: '0ccf73cc-bdda-408e-ae4d-5035cb8e78a3',
   journal: '77204fec-1519-40e2-b69f-2af56b6756d1',
+  recipes: '427875b2-28fb-8152-86f7-e9973b42c8bc', // Recipes — 지역 밥상 아카이브
 };
 const SETTINGS_PAGE = '3d7875b2-28fb-815d-97b8-eef4c06543c4';
 const ROOT = path.resolve(process.cwd());
@@ -77,14 +78,74 @@ async function queryAll(id, sorts) {
 async function saveFile(prop, name) {
   const f = prop?.files?.[0]; if (!f) return null;
   const src = f.file?.url || f.external?.url; if (!src) return null;
+  return saveUrl(src, name);
+}
+// Notion 사진 주소는 1시간 뒤 만료되므로 빌드 때 public/notion/ 으로 내려받아 둔다.
+// 아이폰 사진(.heic)은 대부분의 브라우저가 못 보여주므로 jpg로 바꿔 저장한다.
+async function saveUrl(src, name) {
   try {
     fs.mkdirSync(IMG_DIR, { recursive: true });
-    const ext = (src.split('?')[0].match(/\.(jpe?g|png|webp|gif)$/i) || [, 'jpg'])[1].toLowerCase();
-    const dest = path.join(IMG_DIR, `${name}.${ext}`);
-    const res = await fetch(src, { signal: AbortSignal.timeout(20000) }); if (!res.ok) return null;
-    fs.writeFileSync(dest, Buffer.from(await res.arrayBuffer()));
+    const res = await fetch(src, { signal: AbortSignal.timeout(30000) }); if (!res.ok) return null;
+    let buf = Buffer.from(await res.arrayBuffer());
+    const clean = src.split('?')[0];
+    const isHeic = /\.(heic|heif)$/i.test(clean) || /image\/hei[cf]/i.test(res.headers.get('content-type') || '');
+    let ext;
+    if (isHeic) {
+      const { default: convert } = await import('heic-convert');
+      buf = Buffer.from(await convert({ buffer: buf, format: 'JPEG', quality: 0.82 }));
+      ext = 'jpg';
+    } else {
+      ext = (clean.match(/\.(jpe?g|png|webp|gif)$/i) || [, 'jpg'])[1].toLowerCase();
+    }
+    fs.writeFileSync(path.join(IMG_DIR, `${name}.${ext}`), buf);
     return `/notion/${name}.${ext}`;
   } catch (e) { console.warn(`[sync] 이미지 내려받기 실패 (${name}):`, e.message); return null; }
+}
+
+// 레시피 본문: Notion 블록 → 사이트에서 그릴 수 있는 간단한 구조
+// 규칙: 회색/노란 박스(callout)는 내부 메모라 올리지 않음. "원본 메모" 제목부터 아래는 올리지 않음.
+const rich = (rt = []) => rt.map((t) => ({ text: t.plain_text, b: !!t.annotations?.bold, i: !!t.annotations?.italic })).filter((s) => s.text);
+const plain = (rt = []) => rt.map((t) => t.plain_text).join('').trim();
+async function listChildren(id) {
+  const out = []; let cursor;
+  do {
+    const r = await retry(() => notion.blocks.children.list({ block_id: id, start_cursor: cursor, page_size: 100 }), '레시피 본문');
+    out.push(...r.results); cursor = r.has_more ? r.next_cursor : undefined;
+  } while (cursor);
+  return out;
+}
+async function recipeBody(pageId, slugBase) {
+  const blocks = await listChildren(pageId);
+  const out = []; let imgN = 0;
+  for (const b of blocks) {
+    const v = b[b.type] || {};
+    if (b.type.startsWith('heading') && /원본\s*메모/.test(plain(v.rich_text))) break;
+    switch (b.type) {
+      case 'heading_1': case 'heading_2': out.push({ t: 'h2', c: rich(v.rich_text) }); break;
+      case 'heading_3': out.push({ t: 'h3', c: rich(v.rich_text) }); break;
+      case 'paragraph': if (plain(v.rich_text)) out.push({ t: 'p', c: rich(v.rich_text) }); break;
+      case 'quote': out.push({ t: 'quote', c: rich(v.rich_text) }); break;
+      case 'bulleted_list_item': case 'numbered_list_item': {
+        const t = b.type === 'bulleted_list_item' ? 'ul' : 'ol';
+        const last = out[out.length - 1];
+        if (last && last.t === t) last.items.push(rich(v.rich_text)); else out.push({ t, items: [rich(v.rich_text)] });
+        break;
+      }
+      case 'table': {
+        const rows = (await listChildren(b.id)).filter((r) => r.type === 'table_row').map((r) => r.table_row.cells.map((c) => plain(c)));
+        out.push({ t: 'table', head: !!v.has_column_header, rows });
+        break;
+      }
+      case 'image': {
+        const src = v.file?.url || v.external?.url; if (!src) break;
+        const saved = await saveUrl(src, `${slugBase}-${++imgN}`);
+        if (saved) out.push({ t: 'img', src: saved, cap: plain(v.caption) });
+        break;
+      }
+      default: break; // callout, divider, 회의록 등은 건너뜀
+    }
+  }
+  return out;
 }
 
 async function main() {
@@ -185,9 +246,32 @@ async function main() {
     if (kv['About|EN']) site.about.bio.en = kv['About|EN'];
   }
 
+  // Recipes — '홈페이지 공개'에 체크한 것만, 기록일 최신순
+  let recipes = null;
+  try {
+    const rows = await queryAll(DB.recipes, [{ property: '기록일', direction: 'descending' }]);
+    recipes = [];
+    for (const r of rows) {
+      const p = r.properties; if (!chk(p['홈페이지 공개'])) continue;
+      const id = r.id.replace(/-/g, '').slice(0, 10);
+      const title = text(p['요리명']);
+      const body = await recipeBody(r.id, 'rc-' + id);
+      const cover = (await saveFile(p['대표 사진'], 'rc-' + id + '-cover')) || body.find((x) => x.t === 'img')?.src || null;
+      recipes.push({
+        slug: id, title, region: sel(p['지역']),
+        seasons: (p['계절']?.multi_select || []).map((o) => o.name),
+        ingredients: (p['주재료']?.multi_select || []).map((o) => o.name),
+        intro: text(p['한 줄 소개']), learnedFrom: text(p['배운 곳·사람']),
+        date: dateFmt(dateStart(p['기록일'])), youtube: url(p['유튜브 링크']) || undefined,
+        cover, body,
+      });
+    }
+  } catch (e) { console.warn('[sync] 레시피 동기화 실패 — 저장된 recipes.json 사용', e?.code || e?.message); }
+  if (recipes) fs.writeFileSync(path.join(CONTENT, 'recipes.json'), JSON.stringify(recipes, null, 2));
+
   fs.writeFileSync(path.join(CONTENT, 'lists.json'), JSON.stringify(lists, null, 2));
   fs.writeFileSync(path.join(CONTENT, 'site.json'), JSON.stringify(site, null, 2));
-  console.log(`[sync] 완료 — now ${lists.now.length}, dishes ${lists.dishes.length}, upcoming ${lists.upcoming.length}, events ${lists.events.length}, journal ${lists.journal.length}, instagram ${(site.instagramPosts || []).length}`);
+  console.log(`[sync] 완료 — now ${lists.now.length}, dishes ${lists.dishes.length}, upcoming ${lists.upcoming.length}, events ${lists.events.length}, journal ${lists.journal.length}, recipes ${recipes ? recipes.length : '유지'}, instagram ${(site.instagramPosts || []).length}`);
 }
 
 try {

@@ -1,0 +1,62 @@
+// 레시피 페이지에서 함께 쓰는 작은 조각들
+export const Rich = ({ c = [] }) => c.map((s, i) => {
+  let el = s.text;
+  if (s.i) el = <em key={'i' + i}>{el}</em>;
+  if (s.b) el = <strong key={'b' + i}>{el}</strong>;
+  return <span key={i}>{el}</span>;
+});
+
+export function SubNav() {
+  return (
+    <header className="nav scrolled" id="nav">
+      <div className="nav-inner">
+        <a className="brand" href="/">Bongsu Kim <small>김봉수</small></a>
+        <nav className="sublinks">
+          <a href="/recipes">지역 밥상</a>
+          <a href="/#contact">연락</a>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+export const Meta = ({ r }) => (
+  <p className="rc-meta">
+    {[r.region, (r.seasons || []).join(' · '), r.date].filter(Boolean).map((x) => <span key={x}>{x}</span>)}
+  </p>
+);
+
+export function RecipeCard({ r }) {
+  return (
+    <a className="rc-card" href={`/recipes/${r.slug}`}>
+      {r.cover ? <div className="ph has"><img src={r.cover} alt={r.title} loading="lazy" /></div> : <div className="ph grain" data-shot={r.region || '지역 밥상'}></div>}
+      <Meta r={r} />
+      <h3>{r.title}</h3>
+      {r.intro && <p>{r.intro}</p>}
+    </a>
+  );
+}
+
+export function Body({ blocks = [] }) {
+  return blocks.map((b, i) => {
+    switch (b.t) {
+      case 'h2': return <h2 key={i}><Rich c={b.c} /></h2>;
+      case 'h3': return <h3 key={i}><Rich c={b.c} /></h3>;
+      case 'p': return <p key={i}><Rich c={b.c} /></p>;
+      case 'quote': return <blockquote key={i}><Rich c={b.c} /></blockquote>;
+      case 'ul': return <ul key={i} className="rc-ul">{b.items.map((it, j) => <li key={j}><Rich c={it} /></li>)}</ul>;
+      case 'ol': return <ol key={i} className="rc-ol">{b.items.map((it, j) => <li key={j}><Rich c={it} /></li>)}</ol>;
+      case 'table': {
+        const [head, ...rest] = b.head ? b.rows : [null, ...b.rows];
+        return (
+          <div className="rc-table" key={i}><table>
+            {head && <thead><tr>{head.map((c, j) => <th key={j}>{c}</th>)}</tr></thead>}
+            <tbody>{rest.map((row, k) => <tr key={k}>{row.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody>
+          </table></div>
+        );
+      }
+      case 'img': return <figure key={i} className="rc-fig"><img src={b.src} alt={b.cap || ''} loading="lazy" />{b.cap && <figcaption>{b.cap}</figcaption>}</figure>;
+      default: return null;
+    }
+  });
+}
