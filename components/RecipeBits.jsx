@@ -3,6 +3,7 @@ export const Rich = ({ c = [] }) => c.map((s, i) => {
   let el = s.text;
   if (s.i) el = <em key={'i' + i}>{el}</em>;
   if (s.b) el = <strong key={'b' + i}>{el}</strong>;
+  if (s.href) el = <a key={'a' + i} href={s.href} target="_blank" rel="noopener">{el}</a>;
   return <span key={i}>{el}</span>;
 });
 
