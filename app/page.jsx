@@ -2,6 +2,7 @@ import site from '../content/site.json';
 import lists from '../content/lists.json';
 import recipes from '../content/recipes.json';
 import { RecipeCard } from '../components/RecipeBits';
+import { SECTIONS } from '../components/Collection';
 import { LangToggle, NavEffects } from '../components/LangProvider';
 import ContactForm from '../components/ContactForm';
 import HeroCarousel from '../components/HeroCarousel';
@@ -38,6 +39,7 @@ export default function Page() {
             <a href="#voice"><T kr="철학" en="Philosophy" /></a>
             <a href="#now"><T kr="지금" en="Now" /></a>
             <a href="#about"><T kr="소개" en="About" /></a>
+            <a href="#work"><T kr="함께하기" en="Work with me" /></a>
             <a href="#dishes"><T kr="요리" en="Dishes" /></a>
             <a href="/recipes"><T kr="지역 밥상" en="Recipes" /></a>
             <a href="#journal"><T kr="기록" en="Journal" /></a>
@@ -117,6 +119,27 @@ export default function Page() {
               <a className="btn" href="#contact"><T kr="문의" en="Inquire" /></a>
             </div>
           ))}
+        </section>
+
+        {/* 함께하기 — 프라이빗 다이닝 · 팝업 · 책 (각 페이지 내용은 Notion에서) */}
+        <section className="work wrap" id="work">
+          <div className="center">
+            <p className="eyebrow em"><T kr="함께하기" en="Work with me" /></p>
+            <span className="dash"></span>
+            <h2 className="title"><T kr="서울에서, 그리고 어디서든" en="In Seoul, and anywhere" /></h2>
+          </div>
+          <div className="work-grid">
+            {[['dining', '프라이빗 다이닝', 'Private Dining', '지역 밥상을 바탕으로 한 계절 코스', 'Seasonal courses built on Korea\'s regional tables'],
+              ['popups', '해외 팝업 · 협업', 'Pop-ups Abroad', '이비자에서 서울까지, 그리고 다음 도시', 'From Ibiza to Seoul, and the next city'],
+              ['book', '「김봉수의 ⅓」', 'The Book', '출간 전에 먼저 꺼내 놓는 이야기', 'Stories shared before the book']].map(([k, kr, en, dk, de]) => (
+              <a className="work-tile" href={SECTIONS[k].base} key={k}>
+                <span className="n">{SECTIONS[k].items.length ? String(SECTIONS[k].items.length).padStart(2, '0') : '—'}</span>
+                <h3><T kr={kr} en={en} /></h3>
+                <p><T kr={dk} en={de} /></p>
+                <span className="more"><T kr="보기" en="View" /></span>
+              </a>
+            ))}
+          </div>
         </section>
 
         {/* ABOUT */}
