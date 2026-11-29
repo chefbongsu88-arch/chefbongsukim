@@ -255,7 +255,7 @@ a.more{ text-decoration:none; }
 .rc-table th{ font-family:var(--sans); font-weight:500; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); }
 .rc-table td:nth-child(2){ font-variant-numeric:tabular-nums; white-space:nowrap; }
 .rc-table td:nth-child(3){ color:var(--ink-3); font-size:.88rem; }
-.rc-fig{ margin:28px 0 0; }
+.rc-fig{ margin:36px 0 0; }
 .rc-fig img{ width:100%; display:block; background:var(--photo); }
 .rc-fig figcaption{ margin-top:8px; font-family:var(--sans); font-size:.72rem; color:var(--ink-3); }
 .home-recipes .menu{ margin-top:48px; }
@@ -281,3 +281,12 @@ a.more{ text-decoration:none; }
 .naver-list strong{ display:block; font-weight:500; margin:4px 0; }
 .naver-meta{ font-family:var(--sans); font-size:.7rem; letter-spacing:.1em; color:var(--ember); }
 .naver-ex{ display:block; font-size:.88rem; opacity:.7; }
+
+/* 레시피 카드: 재료와 기억할 것을 한 장에 — 저장·캡처하기 좋게 */
+.rc-card-box{ margin:40px 0 8px; padding:26px 22px 22px; background:var(--bg-2); border:1px solid var(--line); border-radius:14px; }
+.rc-body .rc-card-box h2{ margin-top:6px; padding-top:0; border-top:0; font-size:1.3rem; }
+.rc-card-label{ margin:0; font-family:var(--sans); font-size:.62rem; letter-spacing:.24em; color:var(--ember); }
+.rc-card-box .rc-table{ margin-top:14px; }
+.rc-card-box h3{ margin-top:22px; font-size:1rem; }
+.rc-card-box .rc-ul li{ margin-top:6px; }
+.rc-fig figcaption{ margin-top:10px; font-family:inherit; font-size:.9rem; line-height:1.6; color:var(--ink-2); padding-left:12px; border-left:2px solid var(--ember); }

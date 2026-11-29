@@ -41,27 +41,50 @@ export function RecipeCard({ r }) {
   );
 }
 
-export function Body({ blocks = [] }) {
-  return blocks.map((b, i) => {
-    switch (b.t) {
-      case 'h2': return <h2 key={i}><Rich c={b.c} /></h2>;
-      case 'h3': return <h3 key={i}><Rich c={b.c} /></h3>;
-      case 'p': return <p key={i}><Rich c={b.c} /></p>;
-      case 'quote': return <blockquote key={i}><Rich c={b.c} /></blockquote>;
-      case 'ul': return <ul key={i} className="rc-ul">{b.items.map((it, j) => <li key={j}><Rich c={it} /></li>)}</ul>;
-      case 'ol': return <ol key={i} className="rc-ol">{b.items.map((it, j) => <li key={j}><Rich c={it} /></li>)}</ol>;
-      case 'table': {
-        const [head, ...rest] = b.head ? b.rows : [null, ...b.rows];
-        return (
-          <div className="rc-table" key={i}><table>
-            {head && <thead><tr>{head.map((c, j) => <th key={j}>{c}</th>)}</tr></thead>}
-            <tbody>{rest.map((row, k) => <tr key={k}>{row.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody>
-          </table></div>
-        );
-      }
-      case 'gallery': return <div key={i} className="rc-gallery"><h2>현장 사진</h2><div className="rc-grid">{b.imgs.map((src) => <img key={src} src={src} alt="" loading="lazy" />)}</div></div>;
-      case 'img': return <figure key={i} className="rc-fig"><img src={b.src} alt={b.cap || ''} loading="lazy" />{b.cap && <figcaption>{b.cap}</figcaption>}</figure>;
-      default: return null;
+const plainText = (c = []) => c.map((s) => s.text).join('');
+function block(b, i) {
+  switch (b.t) {
+    case 'h2': return <h2 key={i}><Rich c={b.c} /></h2>;
+    case 'h3': return <h3 key={i}><Rich c={b.c} /></h3>;
+    case 'p': return <p key={i}><Rich c={b.c} /></p>;
+    case 'quote': return <blockquote key={i}><Rich c={b.c} /></blockquote>;
+    case 'ul': return <ul key={i} className="rc-ul">{b.items.map((it, j) => <li key={j}><Rich c={it} /></li>)}</ul>;
+    case 'ol': return <ol key={i} className="rc-ol">{b.items.map((it, j) => <li key={j}><Rich c={it} /></li>)}</ol>;
+    case 'table': {
+      const [head, ...rest] = b.head ? b.rows : [null, ...b.rows];
+      return (
+        <div className="rc-table" key={i}><table>
+          {head && <thead><tr>{head.map((c, j) => <th key={j}>{c}</th>)}</tr></thead>}
+          <tbody>{rest.map((row, k) => <tr key={k}>{row.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody>
+        </table></div>
+      );
     }
-  });
+    case 'gallery': return <div key={i} className="rc-gallery"><h2>현장 사진</h2><div className="rc-grid">{b.imgs.map((src) => <img key={src} src={src} alt="" loading="lazy" />)}</div></div>;
+    case 'img': return <figure key={i} className="rc-fig"><img src={b.src} alt={b.cap || ''} loading="lazy" />{b.cap && <figcaption>{b.cap}</figcaption>}</figure>;
+    default: return null;
+  }
+}
+
+// '재료'로 시작하는 제목부터 다음 제목(h2) 전까지는 저장하기 좋은 레시피 카드 한 장으로 묶는다
+export function Body({ blocks = [] }) {
+  const out = [];
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i];
+    if (b.t === 'h2' && /^재료/.test(plainText(b.c))) {
+      const inner = [];
+      let j = i + 1;
+      while (j < blocks.length && blocks[j].t !== 'h2') { inner.push(block(blocks[j], j)); j++; }
+      out.push(
+        <section className="rc-card-box" key={'card' + i}>
+          <p className="rc-card-label">RECIPE CARD</p>
+          <h2><Rich c={b.c} /></h2>
+          {inner}
+        </section>
+      );
+      i = j - 1;
+      continue;
+    }
+    out.push(block(b, i));
+  }
+  return out;
 }
