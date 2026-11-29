@@ -24,7 +24,7 @@ export default function ContactForm({ email }) {
       <div className="f"><label htmlFor="f-name"><span className="t-kr">이름</span><span className="t-en">Name</span></label><input id="f-name" name="name" type="text" required /></div>
       <div className="f"><label htmlFor="f-email"><span className="t-kr">이메일</span><span className="t-en">Email</span></label><input id="f-email" name="email" type="email" required /></div>
       <div className="f"><label htmlFor="f-type"><span className="t-kr">문의 종류</span><span className="t-en">Inquiry</span></label>
-        <select id="f-type" name="type"><option>Pop-up</option><option>Collaboration</option><option>Catering</option><option>Media</option><option>Consulting</option><option>Other</option></select></div>
+        <select id="f-type" name="type"><option>Private Dining</option><option>Pop-up (Korea)</option><option>Pop-up (Abroad)</option><option>Menu Development</option><option>Collaboration</option><option>Media</option><option>Other</option></select></div>
       <div className="f"><label htmlFor="f-msg"><span className="t-kr">메시지</span><span className="t-en">Message</span></label><textarea id="f-msg" name="message" rows={5} required /></div>
       <button className="btn" type="submit" disabled={state === 'sending'}>
         <span className="t-kr">{state === 'sending' ? '보내는 중…' : '보내기'}</span><span className="t-en">{state === 'sending' ? 'Sending…' : 'Send'}</span>
