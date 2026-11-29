@@ -83,7 +83,7 @@ export function DetailPage({ k, slug }) {
             {k === 'dining' && (it.price || it.guests) && <p className="rc-from">{[it.price, it.guests].filter(Boolean).join(' · ')}</p>}
           </header>
           {it.cover && <div className="rc-cover ph has"><img src={it.cover} alt={it.title} /></div>}
-          <div className="rc-body narrow"><Body blocks={it.body} /></div>
+          <div className="rc-body narrow"><Body blocks={it.body.filter((b) => !(b.t === 'img' && b.src === it.cover))} /></div>
           <p className="center" style={{ marginTop: 48, display: 'flex', gap: 18, justifyContent: 'center', flexWrap: 'wrap' }}>
             {it.instagram && <a className="more" href={it.instagram} target="_blank" rel="noopener">Instagram ↗</a>}
             {k !== 'book' && <a className="btn" href="/#contact">문의하기 · Inquire</a>}

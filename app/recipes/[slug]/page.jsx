@@ -42,7 +42,7 @@ export default function Recipe({ params }) {
             {r.learnedFrom && <p className="rc-from">배운 곳 · {r.learnedFrom}</p>}
           </header>
           {r.cover && <div className="rc-cover ph has"><img src={r.cover} alt={r.title} /></div>}
-          <div className="rc-body narrow"><Body blocks={r.body} /></div>
+          <div className="rc-body narrow"><Body blocks={r.body.filter((b) => !(b.t === 'img' && b.src === r.cover))} /></div>
           {r.youtube && <p className="center" style={{ marginTop: 40 }}><a className="more" href={r.youtube} target="_blank" rel="noopener">영상으로 보기 ↗</a></p>}
         </article>
         {others.length > 0 && (
