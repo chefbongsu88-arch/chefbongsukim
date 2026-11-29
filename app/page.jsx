@@ -4,7 +4,7 @@ import recipes from '../content/recipes.json';
 import naver from '../content/naver.json';
 const SHOW_NAVER = false;
 import { RecipeCard } from '../components/RecipeBits';
-import { SECTIONS } from '../components/Collection';
+import { SECTIONS, Card } from '../components/Collection';
 import { LangToggle, NavEffects } from '../components/LangProvider';
 import ContactForm from '../components/ContactForm';
 import HeroCarousel from '../components/HeroCarousel';
@@ -201,6 +201,19 @@ export default function Page() {
             </div>
             <div className="menu">{recipes.slice(0, 3).map((r) => <RecipeCard key={r.slug} r={r} />)}</div>
             <p className="center" style={{ marginTop: 40 }}><a className="more" href="/recipes"><T kr="전체 보기" en="See all" /></a></p>
+          </section>
+        )}
+
+        {/* 해외 팝업 — Notion 'Pop-ups'에서 '홈페이지 공개'한 최신 3개 */}
+        {SECTIONS.popups.items.length > 0 && (
+          <section className="home-recipes wrap" id="popups">
+            <div className="center">
+              <p className="eyebrow em"><T kr="해외 팝업" en="Pop-ups Abroad" /></p>
+              <span className="dash"></span>
+              <h2 className="title"><T kr="다른 나라 주방에서 차린 한식" en="Korean tables set in kitchens abroad" /></h2>
+            </div>
+            <div className="menu">{SECTIONS.popups.items.slice(0, 3).map((it) => <Card key={it.slug} base={SECTIONS.popups.base} it={it} />)}</div>
+            <p className="center" style={{ marginTop: 40 }}><a className="more" href="/popups"><T kr="전체 보기" en="See all" /></a></p>
           </section>
         )}
 
