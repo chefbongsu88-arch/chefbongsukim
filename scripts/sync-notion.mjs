@@ -160,7 +160,8 @@ async function recipeBody(pageId, slugBase) {
       default: break; // callout, divider, 회의록 등은 건너뜀
     }
   }
-  if (gallery.length) out.push({ t: 'gallery', imgs: gallery });
+  // 본문에 사진을 직접 넣은 글(블로그형)은 원본 메모 사진을 따로 모으지 않는다
+  if (gallery.length && !out.some((x) => x.t === 'img')) out.push({ t: 'gallery', imgs: gallery });
   return out;
 }
 

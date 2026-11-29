@@ -255,7 +255,7 @@ a.more{ text-decoration:none; }
 .rc-table th{ font-family:var(--sans); font-weight:500; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); }
 .rc-table td:nth-child(2){ font-variant-numeric:tabular-nums; white-space:nowrap; }
 .rc-table td:nth-child(3){ color:var(--ink-3); font-size:.88rem; }
-.rc-fig{ margin:28px 0 0; }
+.rc-fig{ margin:36px 0 0; }
 .rc-fig img{ width:100%; display:block; background:var(--photo); }
 .rc-fig figcaption{ margin-top:8px; font-family:var(--sans); font-size:.72rem; color:var(--ink-3); }
 .home-recipes .menu{ margin-top:48px; }
