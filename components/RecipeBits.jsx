@@ -13,6 +13,9 @@ export function SubNav() {
         <a className="brand" href="/">Bongsu Kim <small>김봉수</small></a>
         <nav className="sublinks">
           <a href="/recipes">지역 밥상</a>
+          <a href="/private-dining">다이닝</a>
+          <a href="/popups">팝업</a>
+          <a href="/book">책</a>
           <a href="/#contact">연락</a>
         </nav>
       </div>

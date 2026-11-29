@@ -19,6 +19,9 @@ const DB = {
   events: '0ccf73cc-bdda-408e-ae4d-5035cb8e78a3',
   journal: '77204fec-1519-40e2-b69f-2af56b6756d1',
   recipes: '427875b2-28fb-8152-86f7-e9973b42c8bc', // Recipes — 지역 밥상 아카이브
+  dining: '427875b2-28fb-81b1-9466-e6d0b201a6a6',  // Private Dining — 코스
+  popups: '427875b2-28fb-8167-9824-eb75643073ad',  // Pop-ups — 해외 팝업 기록
+  book: '427875b2-28fb-817b-917c-cf7bc9965183',    // Book — 「김봉수의 ⅓」 출간 전 기록
 };
 const SETTINGS_PAGE = '3d7875b2-28fb-815d-97b8-eef4c06543c4';
 const ROOT = path.resolve(process.cwd());
@@ -268,6 +271,42 @@ async function main() {
     }
   } catch (e) { console.warn('[sync] 레시피 동기화 실패 — 저장된 recipes.json 사용', e?.code || e?.message); }
   if (recipes) fs.writeFileSync(path.join(CONTENT, 'recipes.json'), JSON.stringify(recipes, null, 2));
+
+  // 프라이빗 다이닝 · 해외 팝업 · 책 — 같은 방식(Notion 페이지 본문을 그대로 옮김)
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 한국 날짜
+  const COLLECTIONS = [
+    { key: 'dining', file: 'dining.json', sorts: [{ property: '순서', direction: 'ascending' }],
+      show: (p) => chk(p['홈페이지 공개']),
+      map: (p) => ({ title: text(p['코스명']), intro: text(p['한 줄 소개']), price: text(p['1인 가격']), guests: text(p['인원']),
+        meta: [(p['계절']?.multi_select || []).map((o) => o.name).join(' · '), text(p['인원'])] }) },
+    { key: 'popups', file: 'popups.json', sorts: [{ property: '날짜', direction: 'descending' }],
+      show: (p) => chk(p['홈페이지 공개']),
+      map: (p) => ({ title: text(p['제목']), intro: text(p['한 줄 소개']), partner: text(p['함께한 곳']), guests: text(p['손님 수']), instagram: url(p['인스타 링크']) || undefined,
+        meta: [[text(p['도시']), sel(p['나라'])].filter(Boolean).join(', '), whenFmt(p['날짜'])] }) },
+    { key: 'book', file: 'book.json', sorts: [{ property: '공개일', direction: 'descending' }],
+      // 출판사 승인 + 홈페이지 공개 + 공개일이 오늘이거나 지난 것만
+      show: (p) => chk(p['홈페이지 공개']) && sel(p['출판사 확인']) === '승인' && (!dateStart(p['공개일']) || dateStart(p['공개일']).slice(0, 10) <= today),
+      map: (p) => ({ title: text(p['제목']), intro: text(p['한 줄 소개']), kind: sel(p['유형']),
+        meta: [sel(p['유형']), dateStart(p['공개일']).slice(0, 10).replace(/-/g, '.')] }) },
+  ];
+  const counts = {};
+  for (const c of COLLECTIONS) {
+    try {
+      const rows = await queryAll(DB[c.key], c.sorts);
+      const items = [];
+      for (const r of rows) {
+        const p = r.properties; if (!c.show(p)) continue;
+        const id = r.id.replace(/-/g, '').slice(0, 10);
+        const body = await recipeBody(r.id, `${c.key}-${id}`);
+        const cover = (await saveFile(p['대표 사진'], `${c.key}-${id}-cover`)) || body.find((x) => x.t === 'img')?.src || null;
+        const m = c.map(p);
+        items.push({ slug: id, ...m, meta: m.meta.filter(Boolean), cover, body });
+      }
+      fs.writeFileSync(path.join(CONTENT, c.file), JSON.stringify(items, null, 2));
+      counts[c.key] = items.length;
+    } catch (e) { console.warn(`[sync] ${c.key} 동기화 실패 — 저장된 ${c.file} 사용`, e?.code || e?.message); counts[c.key] = '유지'; }
+  }
+  console.log('[sync] 다이닝/팝업/책', JSON.stringify(counts));
 
   fs.writeFileSync(path.join(CONTENT, 'lists.json'), JSON.stringify(lists, null, 2));
   fs.writeFileSync(path.join(CONTENT, 'site.json'), JSON.stringify(site, null, 2));

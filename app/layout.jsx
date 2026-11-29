@@ -6,8 +6,8 @@ const domain = site.domain || 'https://www.chefbongsukim.com';
 export const metadata = {
   metadataBase: new URL(domain),
   title: '김봉수 Bongsu Kim — Chef',
-  description: '혀를 속이는 일, 그리고 예술. 한국 음식을 만드는 셰프 김봉수 — 정식당 뉴욕, 안씨막걸리, 도마, 블그레, 넷플릭스 흑백요리사, 이비자를 거쳐 지금은 한국의 지역 밥상을 기록한다. 프라이빗 다이닝 · 메뉴 개발 · 해외 팝업. Bongsu Kim, Korean chef based in Korea — Jungsik NY, Doma, Blgre, Netflix, Ibiza; private dining, menu development and pop-ups abroad.',
-  keywords: ['김봉수', '김봉수 셰프', '봉주부', 'Bongsu Kim', 'Bongsu Kim chef', 'Korean chef Korea', '한식 프라이빗 다이닝', '해외 팝업 한식', '한식 셰프', 'Blgre', '흑백요리사 봉주부'],
+  description: '혀를 속이는 일, 그리고 예술. 한국 음식을 만드는 셰프 김봉수 — 정식당 뉴욕, 안씨막걸리, 도마, 블그레, 넷플릭스 흑백요리사, 이비자를 거쳐 지금은 한국의 지역 밥상을 기록한다. 프라이빗 다이닝 · 메뉴 개발 · 해외 팝업. Bongsu Kim, Korean chef based in Seoul — Jungsik NY, Doma, Blgre, Netflix, Ibiza; private dining, menu development and pop-ups abroad.',
+  keywords: ['김봉수', '김봉수 셰프', '봉주부', 'Bongsu Kim', 'Bongsu Kim chef', 'Korean chef Seoul', '서울 프라이빗 다이닝', '한식 프라이빗 다이닝', '해외 팝업 한식', '한식 셰프', 'Blgre', '흑백요리사 봉주부'],
   alternates: { canonical: '/' },
   openGraph: {
     type: 'profile', url: domain, title: '김봉수 Bongsu Kim — Chef',
@@ -36,7 +36,7 @@ export default function RootLayout({ children }) {
     image: `${domain}/images/hero.jpg`,
     email: `mailto:${site.contact.email}`,
     sameAs: [site.contact.instagram],
-    address: { '@type': 'PostalAddress', addressCountry: 'KR' },
+    address: { '@type': 'PostalAddress', addressLocality: 'Seoul', addressCountry: 'KR' },
     knowsAbout: ['Korean cuisine', 'Korean regional food', 'Fermentation', 'Wood-fire cooking', 'Jeotgal'],
   };
   return (
