@@ -25,7 +25,7 @@ Notion 토큰 만들기: https://www.notion.so/my-integrations → New integrati
 
 ## 3. 평소 업데이트 방법 (코드 안 만짐)
 - **Now / Dishes / Events / Journal** → Notion 데이터베이스에서 추가·수정. Status/체크박스만 바꾸면 노출 여부가 바뀜.
-- **지역 밥상 (Recipes — 지역 밥상 아카이브)** → `홈페이지 공개`에 체크한 레시피만 `/recipes`에 올라감. 본문은 Notion 페이지 그대로 옮기되, 회색·노란 박스(callout)와 `원본 메모` 제목 아래는 올리지 않음(내부 메모용). 아이폰 사진(.heic)은 빌드 때 jpg로 바뀜. `대표 사진`이 없으면 본문 첫 사진을 대표로 씀.
+- **지역 밥상 (Recipes — 지역 밥상 아카이브)** → `홈페이지 공개`에 체크한 레시피만 `/recipes`에 올라감. 본문은 Notion 페이지 그대로 옮기되, 회색·노란 박스(callout)와 `원본 메모` 제목 아래는 올리지 않음(내부 메모용). 아이폰 사진(.heic)은 빌드 때 jpg로 바뀜. `대표 사진`이 없으면 본문 첫 사진을 대표로 씀. `공개 확인`이 `확인 전`인 글(선생님 자료 등)은 체크해도 올라가지 않음.
 - **자동 반영** → `.github/workflows/daily-refresh.yml`이 매일 오전 6시에 다시 배포함. 처음 한 번 Vercel Deploy Hook 주소를 GitHub 비밀값 `VERCEL_DEPLOY_HOOK`으로 저장해야 동작.
 - **홈 헤드라인, 소개 문단** → Notion Site Settings 페이지의 `헤드라인 KR/EN`, `About` 아래 `KR:` `EN:` 줄.
 - 반영: Vercel → Deployments → 최근 배포 → ··· → **Redeploy** (또는 Notion 변경 후 Claude에게 "다시 배포해줘"). 빌드 때 `scripts/sync-notion.mjs`가 Notion을 읽어 JSON을 갱신합니다.

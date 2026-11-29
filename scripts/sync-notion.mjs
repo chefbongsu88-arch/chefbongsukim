@@ -119,10 +119,19 @@ async function listChildren(id) {
 }
 async function recipeBody(pageId, slugBase) {
   const blocks = await listChildren(pageId);
-  const out = []; let imgN = 0;
+  const out = []; let imgN = 0; let raw = false; const gallery = [];
   for (const b of blocks) {
     const v = b[b.type] || {};
-    if (b.type.startsWith('heading') && /원본\s*메모/.test(plain(v.rich_text))) break;
+    if (b.type.startsWith('heading') && /원본\s*메모/.test(plain(v.rich_text))) { raw = true; continue; }
+    // '원본 메모' 아래는 글은 올리지 않고, 현장 사진만 모아 '현장 사진'으로 보여준다
+    if (raw) {
+      if (b.type === 'image') {
+        const src = v.file?.url || v.external?.url;
+        const saved = src && await saveUrl(src, `${slugBase}-${++imgN}`);
+        if (saved) gallery.push(saved);
+      }
+      continue;
+    }
     switch (b.type) {
       case 'heading_1': case 'heading_2': out.push({ t: 'h2', c: rich(v.rich_text) }); break;
       case 'heading_3': out.push({ t: 'h3', c: rich(v.rich_text) }); break;
@@ -148,6 +157,7 @@ async function recipeBody(pageId, slugBase) {
       default: break; // callout, divider, 회의록 등은 건너뜀
     }
   }
+  if (gallery.length) out.push({ t: 'gallery', imgs: gallery });
   return out;
 }
 
@@ -256,12 +266,13 @@ async function main() {
     recipes = [];
     for (const r of rows) {
       const p = r.properties; if (!chk(p['홈페이지 공개'])) continue;
+      if (sel(p['공개 확인']) === '확인 전') continue; // 선생님 자료 등 확인이 끝나지 않은 글은 올리지 않음
       const id = r.id.replace(/-/g, '').slice(0, 10);
       const title = text(p['요리명']);
       const body = await recipeBody(r.id, 'rc-' + id);
-      const cover = (await saveFile(p['대표 사진'], 'rc-' + id + '-cover')) || body.find((x) => x.t === 'img')?.src || null;
+      const cover = (await saveFile(p['대표 사진'], 'rc-' + id + '-cover')) || body.find((x) => x.t === 'img')?.src || body.find((x) => x.t === 'gallery')?.imgs[0] || null;
       recipes.push({
-        slug: id, title, region: sel(p['지역']),
+        slug: id, title, kind: sel(p['글 종류']) || '레시피', region: sel(p['지역']),
         seasons: (p['계절']?.multi_select || []).map((o) => o.name),
         ingredients: (p['주재료']?.multi_select || []).map((o) => o.name),
         intro: text(p['한 줄 소개']), learnedFrom: text(p['배운 곳·사람']),
@@ -298,7 +309,7 @@ async function main() {
         const p = r.properties; if (!c.show(p)) continue;
         const id = r.id.replace(/-/g, '').slice(0, 10);
         const body = await recipeBody(r.id, `${c.key}-${id}`);
-        const cover = (await saveFile(p['대표 사진'], `${c.key}-${id}-cover`)) || body.find((x) => x.t === 'img')?.src || null;
+        const cover = (await saveFile(p['대표 사진'], `${c.key}-${id}-cover`)) || body.find((x) => x.t === 'img')?.src || body.find((x) => x.t === 'gallery')?.imgs[0] || null;
         const m = c.map(p);
         items.push({ slug: id, ...m, meta: m.meta.filter(Boolean), cover, body });
       }
