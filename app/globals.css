@@ -269,3 +269,6 @@ a.more{ text-decoration:none; }
 .work-tile p{ color:var(--ink-2); font-size:.93rem; flex:1; }
 .work-tile .more{ align-self:flex-start; }
 @media (max-width:560px){ .sublinks{ gap:12px; } .sublinks a{ font-size:.64rem; letter-spacing:.1em; } }
+.rc-gallery h2{ margin-top:56px; }
+.rc-grid{ margin-top:16px; display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
+.rc-grid img{ width:100%; aspect-ratio:1; object-fit:cover; display:block; background:var(--photo); }

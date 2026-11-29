@@ -58,6 +58,7 @@ export function Body({ blocks = [] }) {
           </table></div>
         );
       }
+      case 'gallery': return <div key={i} className="rc-gallery"><h2>현장 사진</h2><div className="rc-grid">{b.imgs.map((src) => <img key={src} src={src} alt="" loading="lazy" />)}</div></div>;
       case 'img': return <figure key={i} className="rc-fig"><img src={b.src} alt={b.cap || ''} loading="lazy" />{b.cap && <figcaption>{b.cap}</figcaption>}</figure>;
       default: return null;
     }
