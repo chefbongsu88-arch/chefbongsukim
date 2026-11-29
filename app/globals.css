@@ -220,3 +220,42 @@
 .ig{ text-decoration:none; }
 a.more{ text-decoration:none; }
 .now-list a{ color:inherit; }
+
+/* 지역 밥상 (레시피 아카이브) */
+.sublinks{ display:flex; gap:22px; }
+.sublinks a{ font-family:var(--sans); font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; text-decoration:none; color:var(--ink-2); }
+.sublinks a:hover{ color:var(--ember); }
+.title-lg{ font-family:var(--serif-kr); font-weight:300; font-size:clamp(2rem, 5vw, 3.2rem); line-height:1.2; }
+.rc-intro .lead, .rc .lead{ margin-top:24px; font-size:clamp(1.05rem, 2vw, 1.2rem); font-weight:300; line-height:1.8; }
+.rc-list .menu{ margin-top:40px; }
+.rc-list{ border-top:0 !important; padding-top:0; }
+.rc-card{ text-decoration:none; color:inherit; display:block; }
+.rc-card .ph{ aspect-ratio:4/5; }
+.rc-card h3{ font-size:1.12rem; line-height:1.4; margin-top:6px; }
+.rc-card p{ color:var(--ink-2); font-size:.93rem; margin-top:8px; }
+.rc-card:hover h3{ color:var(--ember); }
+.rc-meta{ font-family:var(--sans); font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; color:var(--ember); margin-top:18px; }
+.rc-meta span + span::before{ content:"·"; margin:0 8px; }
+.rc header .rc-meta{ margin-top:14px; }
+.rc-from{ margin-top:12px; font-family:var(--sans); font-size:.74rem; color:var(--ink-3); }
+.rc-cover{ margin:clamp(36px, 5vw, 64px) auto 0; max-width:880px; aspect-ratio:16/10; }
+.rc-body{ margin-top:clamp(40px, 6vw, 72px); max-width:40rem; }
+.rc-body h2{ font-family:var(--serif-kr); font-weight:400; font-size:1.35rem; margin-top:56px; padding-top:22px; border-top:1px solid var(--line); }
+.rc-body h2:first-child{ margin-top:0; }
+.rc-body h3{ font-size:1.1rem; margin-top:32px; }
+.rc-body p{ margin-top:16px; }
+.rc-body blockquote{ margin:24px 0; padding-left:18px; border-left:2px solid var(--ember); color:var(--ink-2); }
+.rc-ul, .rc-ol{ margin-top:16px; padding-left:1.3em; }
+.rc-ul{ list-style:disc; } .rc-ol{ list-style:decimal; }
+.rc-ul li, .rc-ol li{ margin-top:8px; padding-left:4px; }
+.rc-ol li::marker{ color:var(--ember); font-family:var(--sans); font-size:.85em; }
+.rc-table{ margin-top:20px; overflow-x:auto; }
+.rc-table table{ width:100%; border-collapse:collapse; font-size:.95rem; }
+.rc-table th, .rc-table td{ text-align:left; padding:10px 12px 10px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+.rc-table th{ font-family:var(--sans); font-weight:500; font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); }
+.rc-table td:nth-child(2){ font-variant-numeric:tabular-nums; white-space:nowrap; }
+.rc-table td:nth-child(3){ color:var(--ink-3); font-size:.88rem; }
+.rc-fig{ margin:28px 0 0; }
+.rc-fig img{ width:100%; display:block; background:var(--photo); }
+.rc-fig figcaption{ margin-top:8px; font-family:var(--sans); font-size:.72rem; color:var(--ink-3); }
+.home-recipes .menu{ margin-top:48px; }

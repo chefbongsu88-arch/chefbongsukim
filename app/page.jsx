@@ -1,5 +1,7 @@
 import site from '../content/site.json';
 import lists from '../content/lists.json';
+import recipes from '../content/recipes.json';
+import { RecipeCard } from '../components/RecipeBits';
 import { LangToggle, NavEffects } from '../components/LangProvider';
 import ContactForm from '../components/ContactForm';
 import HeroCarousel from '../components/HeroCarousel';
@@ -37,6 +39,7 @@ export default function Page() {
             <a href="#now"><T kr="지금" en="Now" /></a>
             <a href="#about"><T kr="소개" en="About" /></a>
             <a href="#dishes"><T kr="요리" en="Dishes" /></a>
+            <a href="/recipes"><T kr="지역 밥상" en="Recipes" /></a>
             <a href="#journal"><T kr="기록" en="Journal" /></a>
             <a href="#contact"><T kr="연락" en="Contact" /></a>
           </nav>
@@ -162,6 +165,19 @@ export default function Page() {
             </div>
           </div>
         </section>
+
+        {/* 지역 밥상 — Notion 'Recipes' 데이터베이스에서 '홈페이지 공개'한 최신 3개 */}
+        {recipes.length > 0 && (
+          <section className="home-recipes wrap" id="recipes">
+            <div className="center">
+              <p className="eyebrow em"><T kr="지역 밥상" en="Regional Table" /></p>
+              <span className="dash"></span>
+              <h2 className="title"><T kr="한국 곳곳에서 배운 음식의 기록" en="Recipes learned across Korea" /></h2>
+            </div>
+            <div className="menu">{recipes.slice(0, 3).map((r) => <RecipeCard key={r.slug} r={r} />)}</div>
+            <p className="center" style={{ marginTop: 40 }}><a className="more" href="/recipes"><T kr="전체 보기" en="See all" /></a></p>
+          </section>
+        )}
 
         {/* JOURNAL */}
         <section className="journal wrap" id="journal">
