@@ -1,6 +1,7 @@
 import site from '../content/site.json';
 import lists from '../content/lists.json';
 import recipes from '../content/recipes.json';
+import naver from '../content/naver.json';
 import { RecipeCard } from '../components/RecipeBits';
 import { SECTIONS } from '../components/Collection';
 import { LangToggle, NavEffects } from '../components/LangProvider';
@@ -199,6 +200,29 @@ export default function Page() {
             </div>
             <div className="menu">{recipes.slice(0, 3).map((r) => <RecipeCard key={r.slug} r={r} />)}</div>
             <p className="center" style={{ marginTop: 40 }}><a className="more" href="/recipes"><T kr="전체 보기" en="See all" /></a></p>
+          </section>
+        )}
+
+        {/* 네이버 블로그 최신 글 — 빌드 때 RSS로 가져옴 (scripts/sync-notion.mjs) */}
+        {naver.items.length > 0 && (
+          <section className="naver wrap" id="naver">
+            <div className="center">
+              <p className="eyebrow em"><T kr="네이버 블로그" en="Naver Blog" /></p>
+              <span className="dash"></span>
+              <h2 className="title"><T kr="더 긴 기록은 블로그에" en="Longer notes on the blog" /></h2>
+            </div>
+            <ul className="naver-list">
+              {naver.items.slice(0, 4).map((n) => (
+                <li key={n.link}>
+                  <a href={n.link} target="_blank" rel="noopener">
+                    <span className="naver-meta">{[n.date, n.category].filter(Boolean).join(' · ')}</span>
+                    <strong>{n.title}</strong>
+                    {n.excerpt && <span className="naver-ex">{n.excerpt}</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="center" style={{ marginTop: 32 }}><a className="more" href={naver.url} target="_blank" rel="noopener"><T kr="블로그 가기" en="Visit blog" /></a></p>
           </section>
         )}
 

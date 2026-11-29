@@ -110,7 +110,7 @@ async function saveUrl(src, name) {
 
 // 레시피 본문: Notion 블록 → 사이트에서 그릴 수 있는 간단한 구조
 // 규칙: 회색/노란 박스(callout)는 내부 메모라 올리지 않음. "원본 메모" 제목부터 아래는 올리지 않음.
-const rich = (rt = []) => rt.map((t) => ({ text: t.plain_text, b: !!t.annotations?.bold, i: !!t.annotations?.italic })).filter((s) => s.text);
+const rich = (rt = []) => rt.map((t) => ({ text: t.plain_text, b: !!t.annotations?.bold, i: !!t.annotations?.italic, href: t.href || undefined })).filter((s) => s.text);
 const plain = (rt = []) => rt.map((t) => t.plain_text).join('').trim();
 async function listChildren(id) {
   const out = []; let cursor;
@@ -296,7 +296,7 @@ async function main() {
     { key: 'popups', file: 'popups.json', sorts: [{ property: '날짜', direction: 'descending' }],
       show: (p) => chk(p['홈페이지 공개']),
       map: (p) => ({ title: text(p['제목']), intro: text(p['한 줄 소개']), partner: text(p['함께한 곳']), guests: text(p['손님 수']), instagram: url(p['인스타 링크']) || undefined,
-        meta: [[text(p['도시']), sel(p['나라'])].filter(Boolean).join(', '), whenFmt(p['날짜'])] }) },
+        meta: [[text(p['도시']), sel(p['나라'])].filter((x) => x && x !== '기타').join(', '), whenFmt(p['날짜'])] }) },
     { key: 'book', file: 'book.json', sorts: [{ property: '공개일', direction: 'descending' }],
       // 출판사 승인 + 홈페이지 공개 + 공개일이 오늘이거나 지난 것만
       show: (p) => chk(p['홈페이지 공개']) && sel(p['출판사 확인']) === '승인' && (!dateStart(p['공개일']) || dateStart(p['공개일']).slice(0, 10) <= today),
@@ -326,6 +326,29 @@ async function main() {
   fs.writeFileSync(path.join(CONTENT, 'site.json'), JSON.stringify(site, null, 2));
   console.log(`[sync] 완료 — now ${lists.now.length}, dishes ${lists.dishes.length}, upcoming ${lists.upcoming.length}, events ${lists.events.length}, journal ${lists.journal.length}, recipes ${recipes ? recipes.length : '유지'}, instagram ${(site.instagramPosts || []).length}`);
 }
+
+// 네이버 블로그 최신 글 — RSS(https://rss.blog.naver.com/아이디)를 읽어 content/naver.json 에 저장.
+// 블로그 설정에서 '외부 보내기 허용'이 켜져 있어야 글이 나온다. 실패하면 저장된 파일을 그대로 쓴다.
+const NAVER_ID = process.env.NAVER_BLOG_ID || 'young45681';
+async function syncNaver() {
+  const file = path.join(CONTENT, 'naver.json');
+  try {
+    const res = await fetch(`https://rss.blog.naver.com/${NAVER_ID}.xml`, { signal: AbortSignal.timeout(20000), headers: { 'user-agent': 'Mozilla/5.0 chefbongsukim-sync' } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const xml = await res.text();
+    const pick = (blk, tag) => { const m = blk.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`)); return m ? m[1].replace(/^<!\[CDATA\[|\]\]>$/g, '').trim() : ''; };
+    const clean = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
+    const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 6).map(([, b]) => {
+      const d = new Date(pick(b, 'pubDate'));
+      const link = pick(b, 'link').split('?')[0];
+      const desc = clean(pick(b, 'description'));
+      return { title: clean(pick(b, 'title')), link, date: isNaN(d) ? '' : new Date(d.getTime() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '.'), excerpt: desc.length > 90 ? desc.slice(0, 90) + '…' : desc, category: clean(pick(b, 'category')) };
+    }).filter((x) => x.title && x.link);
+    fs.writeFileSync(file, JSON.stringify({ id: NAVER_ID, url: `https://blog.naver.com/${NAVER_ID}`, items }, null, 2));
+    console.log(`[sync] 네이버 블로그 ${items.length}개`);
+  } catch (e) { console.warn('[sync] 네이버 블로그 RSS 실패 — 저장된 naver.json 사용', e?.message); }
+}
+await syncNaver();
 
 try {
   await main();

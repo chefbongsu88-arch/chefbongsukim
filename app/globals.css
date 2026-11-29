@@ -272,3 +272,12 @@ a.more{ text-decoration:none; }
 .rc-gallery h2{ margin-top:56px; }
 .rc-grid{ margin-top:16px; display:grid; grid-template-columns:repeat(2,1fr); gap:8px; }
 .rc-grid img{ width:100%; aspect-ratio:1; object-fit:cover; display:block; background:var(--photo); }
+
+/* 네이버 블로그 최신 글 */
+.naver-list{ list-style:none; padding:0; margin:40px auto 0; max-width:720px; }
+.naver-list li{ border-top:1px solid var(--line, rgba(0,0,0,.12)); }
+.naver-list li:last-child{ border-bottom:1px solid var(--line, rgba(0,0,0,.12)); }
+.naver-list a{ display:block; padding:18px 4px; text-decoration:none; color:inherit; }
+.naver-list strong{ display:block; font-weight:500; margin:4px 0; }
+.naver-meta{ font-family:var(--sans); font-size:.7rem; letter-spacing:.1em; color:var(--ember); }
+.naver-ex{ display:block; font-size:.88rem; opacity:.7; }
