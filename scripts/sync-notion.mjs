@@ -267,7 +267,7 @@ async function main() {
     for (const r of rows) {
       const p = r.properties; if (!chk(p['홈페이지 공개'])) continue;
       if (sel(p['공개 확인']) === '확인 전') continue; // 선생님 자료 등 확인이 끝나지 않은 글은 올리지 않음
-      const id = r.id.replace(/-/g, '').slice(0, 10);
+      const id = r.id.replace(/-/g, '').slice(-12);
       const title = text(p['요리명']);
       const body = await recipeBody(r.id, 'rc-' + id);
       const cover = (await saveFile(p['대표 사진'], 'rc-' + id + '-cover')) || body.find((x) => x.t === 'img')?.src || body.find((x) => x.t === 'gallery')?.imgs[0] || null;
@@ -307,7 +307,7 @@ async function main() {
       const items = [];
       for (const r of rows) {
         const p = r.properties; if (!c.show(p)) continue;
-        const id = r.id.replace(/-/g, '').slice(0, 10);
+        const id = r.id.replace(/-/g, '').slice(-12);
         const body = await recipeBody(r.id, `${c.key}-${id}`);
         const cover = (await saveFile(p['대표 사진'], `${c.key}-${id}-cover`)) || body.find((x) => x.t === 'img')?.src || body.find((x) => x.t === 'gallery')?.imgs[0] || null;
         const m = c.map(p);
