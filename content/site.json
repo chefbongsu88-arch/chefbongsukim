@@ -4,8 +4,8 @@
     "kr": "김봉수"
   },
   "eyebrow": {
-    "kr": "셰프 · 이비자, 스페인",
-    "en": "Chef · Ibiza, Spain"
+    "kr": "셰프 · 한국",
+    "en": "Chef · Based in Korea"
   },
   "headline": {
     "kr": "혀를 속이는 일, 그리고 예술.",
@@ -34,8 +34,8 @@
       "en": "Familiar newness, built from mixing and fermenting"
     },
     "lead": {
-      "kr": "혀와 코로는 분명 아는 맛인데, 눈과 귀로는 처음 보는 것. 한국 음식의 정체성은 지키되, 그 안에 내가 지나온 주방들 — 뉴욕, 호주, 서울, 그리고 이비자 — 을 녹인다. 섞고, 삭히고, 다시 그린다.",
-      "en": "A taste the tongue and nose already know, in a form the eyes and ears have never seen. The identity of Korean food stays intact; what I fold into it are the kitchens I have passed through — New York, Australia, Seoul, and now Ibiza. Mix, ferment, redraw."
+      "kr": "혀와 코로는 분명 아는 맛인데, 눈과 귀로는 처음 보는 것. 한국 음식의 정체성은 지키되, 그 안에 내가 지나온 주방들 — 뉴욕, 호주, 서울, 이비자 — 과 지금 다니는 한국의 지역 부엌들을 녹인다. 섞고, 삭히고, 다시 그린다.",
+      "en": "A taste the tongue and nose already know, in a form the eyes and ears have never seen. The identity of Korean food stays intact; what I fold into it are the kitchens I have passed through — New York, Australia, Seoul, Ibiza — and the regional kitchens of Korea I now travel to. Mix, ferment, redraw."
     },
     "quote": {
       "kr": "삶이라는 요리에는 정해진 레시피가 없다.\n태워 먹었다고 해도 괜찮다. 다시 불을 켜면 된다.",
@@ -51,8 +51,8 @@
           "en": "Soil held in two hands"
         },
         "body": {
-          "kr": "가장 먼 재료보다, 지금 이 땅에서 가장 좋은 재료를 먼저 찾는다. 스무 살, 해군 공관 옆 밭에 씨를 뿌리고 물때에 맞춰 조개를 캐던 1년 동안 처음 알았다 — 식재료는 사는 것이 아니라 바다와 산이 내어주는 자연의 선물이라는 것을. 호주 건다가이의 밭에서, 아티카의 허브 정원에서, 지금은 이비자의 시장에서 그 순서를 다시 배운다. 한국에서 오는 장은 다리일 뿐, 접시의 몸은 이 섬의 계절이다.",
-          "en": "Before the ingredient that traveled farthest, I look for the best one this land has right now. I first understood this at twenty, sowing a small field beside a naval residence and digging clams by the tide: ingredients are not bought, they are gifts the sea and the mountains hand us. I relearned that order in a vegetable patch in Gundagai, in Attica's herb garden, and now at the markets of Ibiza. The pastes from Korea are the bridge; the body of the plate is this island's season."
+          "kr": "가장 먼 재료보다, 지금 이 땅에서 가장 좋은 재료를 먼저 찾는다. 스무 살, 해군 공관 옆 밭에 씨를 뿌리고 물때에 맞춰 조개를 캐던 1년 동안 처음 알았다 — 식재료는 사는 것이 아니라 바다와 산이 내어주는 자연의 선물이라는 것을. 호주 건다가이의 밭에서, 아티카의 허브 정원에서, 이비자의 시장에서 그 순서를 다시 배웠고, 지금은 통영과 한국 곳곳의 오일장에서 배운다. 장은 다리일 뿐, 접시의 몸은 그 땅의 계절이다.",
+          "en": "Before the ingredient that traveled farthest, I look for the best one this land has right now. I first understood this at twenty, sowing a small field beside a naval residence and digging clams by the tide: ingredients are not bought, they are gifts the sea and the mountains hand us. I relearned that order in a vegetable patch in Gundagai, in Attica's herb garden, at the markets of Ibiza — and now at the five-day markets of Tongyeong and towns across Korea. The pastes are the bridge; the body of the plate is that land's season."
         }
       },
       {
@@ -174,22 +174,18 @@
       "en": "What I am doing now"
     },
     "statement": {
-      "kr": "지금은 스페인 이비자에서, 국적보다 계절과 손님을 먼저 보는 한국 음식을 만든다.",
-      "en": "Right now, on the island of Ibiza, season and guest come before nationality."
+      "kr": "지금은 한국 곳곳의 부엌을 다니며, 사라지기 전의 지역 음식을 배우고 기록한다. 해외 팝업과 협업의 문은 늘 열어 둔다.",
+      "en": "Right now I travel Korea's regional kitchens, learning and recording dishes before they disappear — and the door stays open for pop-ups and collaborations abroad."
     }
   },
   "about": {
     "title": {
-      "kr": "대구에서 이비자까지",
-      "en": "From Daegu to Ibiza"
+      "kr": "대구에서 이비자, 그리고 다시 한국으로",
+      "en": "From Daegu to Ibiza, and back to Korea"
     },
     "bio": {
-      "kr": "대구의 가맥집 아들로 자라 요리를 배웠다. 스무 살 무렵부터 서울, 뉴욕, 호주를 오가며 미슐랭 주방과 허브 농장을 거쳤고, 서른 무렵엔 경리단길 2.5평 주방에서 첨가물 없는 한국 술에 어울리는 요리를 만들기 시작했다. 지금은 세계적인 휴양지 이비자에서, 이 섬의 유일한 한식 케이터링 팀 Shingon Experience와 함께 발효와 제철이라는 원칙만 지키며 매번 다시 그리는 한국 음식을 만들고, 알린다.",
-      "en": "Raised in Daegu above his parents' gamaek — a neighborhood beer-and-snack pub — he learned to cook early. In his twenties he moved through Michelin kitchens and herb farms across Seoul, New York, and Australia; by thirty he was cooking out of an eight-square-meter kitchen in Seoul, pairing food with additive-free Korean rice wine. Today, on Ibiza, he cooks with Shingon Experience — the island's only Korean catering team — redrawing Korean food each time around fermentation and the season, and bringing it to people who have never tasted it."
-    },
-    "teamLink": {
-      "label": "Shingon Experience",
-      "href": "https://www.theshingon.com/"
+      "kr": "대구의 가맥집 아들로 자라 요리를 배웠다. 스무 살 무렵부터 서울, 뉴욕, 호주를 오가며 미슐랭 주방과 허브 농장을 거쳤고, 서른 무렵엔 경리단길 2.5평 주방에서 첨가물 없는 한국 술에 어울리는 요리를 만들기 시작했다. 스페인 이비자에서 섬의 유일한 한식 케이터링 팀 Shingon Experience의 헤드 셰프로 일한 뒤, 지금은 한국으로 돌아와 전국의 어머니와 선생님들에게 사라져가는 지역 음식을 배우고 기록한다. 그 기록을 바탕으로 한국에서는 프라이빗 다이닝과 메뉴 개발을, 해외에서는 팝업과 협업으로 한국 음식을 알린다.",
+      "en": "Raised in Daegu above his parents' gamaek — a neighborhood beer-and-snack pub — he learned to cook early. In his twenties he moved through Michelin kitchens and herb farms across Seoul, New York, and Australia; by thirty he was cooking out of an eight-square-meter kitchen in Seoul, pairing food with additive-free Korean rice wine. After serving as head chef of Shingon Experience, the only Korean catering team on Ibiza, he has come back to Korea to learn and record disappearing regional dishes from mothers and teachers across the country. From that archive he cooks private dinners and develops menus in Korea, and takes Korean food abroad through pop-ups and collaborations."
     },
     "recognition": [
       {
@@ -260,9 +256,14 @@
         "en": "Culinary Class Wars, Season 1 — competed as \"Bongjubu\""
       },
       {
-        "when": "2025– · Ibiza",
-        "kr": "스페인 이비자에서 프라이빗 케이터링과 새로운 챕터",
-        "en": "Private catering and a new chapter on the island of Ibiza"
+        "when": "2025–2026 · Ibiza",
+        "kr": "스페인 이비자 Shingon Experience 헤드 셰프 — 프라이빗 케이터링",
+        "en": "Head chef, Shingon Experience — private catering on Ibiza"
+      },
+      {
+        "when": "2026– · Korea",
+        "kr": "한국으로 돌아와 지역 밥상 기록 · 프라이빗 다이닝 · 메뉴 개발 · 해외 팝업",
+        "en": "Back in Korea — regional food archive, private dining, menu development, pop-ups abroad"
       }
     ]
   },
@@ -287,11 +288,11 @@
     "instagram": "https://www.instagram.com/chefbongsu/",
     "instagramHandle": "@chefbongsu",
     "tags": [
-      "Pop-up",
+      "Private Dining",
+      "Pop-up · Korea & Abroad",
+      "Menu Development",
       "Collaboration",
-      "Catering",
-      "Media",
-      "Consulting"
+      "Media"
     ]
   },
   "colophon": {

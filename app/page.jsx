@@ -125,7 +125,7 @@ export default function Page() {
           <span className="dash"></span>
           <h2 className="title"><T {...s.about.title} /></h2>
           <p className="bio narrow"><T {...s.about.bio} /></p>
-          <p style={{ marginTop: 14 }}><a className="more" href={s.about.teamLink.href} target="_blank" rel="noopener">{s.about.teamLink.label} ↗</a></p>
+          {s.about.teamLink && <p style={{ marginTop: 14 }}><a className="more" href={s.about.teamLink.href} target="_blank" rel="noopener">{s.about.teamLink.label} ↗</a></p>}
 
           <div className="press">
             <p className="eyebrow"><T kr="출연 · 인정" en="Recognition" /></p>
