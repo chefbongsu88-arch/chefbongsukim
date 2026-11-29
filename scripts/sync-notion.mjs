@@ -86,6 +86,9 @@ async function saveFile(prop, name) {
 // Notion 사진 주소는 1시간 뒤 만료되므로 빌드 때 public/notion/ 으로 내려받아 둔다.
 // 아이폰 사진(.heic)은 대부분의 브라우저가 못 보여주므로 jpg로 바꿔 저장한다.
 async function saveUrl(src, name) {
+  // 사이트 저장소(public/media)에 이미 있는 사진은 내려받지 않고 그대로 쓴다.
+  const own = src.match(/^https?:\/\/(?:www\.)?chefbongsukim\.com(\/media\/[^?#]+)/);
+  if (own && fs.existsSync(path.join(process.cwd(), 'public', own[1]))) return own[1];
   try {
     fs.mkdirSync(IMG_DIR, { recursive: true });
     const res = await fetch(src, { signal: AbortSignal.timeout(30000) }); if (!res.ok) return null;
