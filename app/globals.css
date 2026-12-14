@@ -290,3 +290,23 @@ a.more{ text-decoration:none; }
 .rc-card-box h3{ margin-top:22px; font-size:1rem; }
 .rc-card-box .rc-ul li{ margin-top:6px; }
 .rc-fig figcaption{ margin-top:10px; font-family:inherit; font-size:.9rem; line-height:1.6; color:var(--ink-2); padding-left:12px; border-left:2px solid var(--ember); }
+
+/* 책 레시피 · 방명록 */
+.vol-title{ margin-top:48px; font-size:1.2rem; font-weight:400; }
+.cm{ margin:72px auto 24px; padding-top:40px; border-top:1px solid var(--line); }
+.cm-title{ margin:10px 0 6px; font-size:1.4rem; font-weight:400; }
+.cm-lead{ color:var(--ink-2); font-size:.95rem; }
+.cm-lead a{ color:var(--ember); }
+.cm-list{ list-style:none; padding:0; margin:28px 0 8px; }
+.cm-list li{ padding:18px 0; border-bottom:1px dashed var(--line); }
+.cm-who{ margin:0; font-family:var(--sans); font-size:.78rem; color:var(--ink); display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; }
+.cm-who span{ color:var(--ink-3); font-size:.7rem; }
+.cm-tag{ font-size:.7rem; color:var(--ember); text-decoration:none; }
+.cm-text{ margin:6px 0 0; white-space:pre-wrap; }
+.cm-reply{ margin:10px 0 0 14px; padding-left:12px; border-left:2px solid var(--ember); color:var(--ink-2); font-size:.93rem; }
+.cm-reply b{ font-family:var(--sans); font-size:.72rem; color:var(--ember); margin-right:6px; }
+.cm-empty{ margin-top:20px; }
+.cm-form{ margin-top:28px; display:grid; gap:16px; }
+.cm-hp{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+.qr-dl{ margin:8px 0 40px; font-family:var(--sans); font-size:.66rem; letter-spacing:.14em; color:var(--ink-3); display:flex; gap:12px; justify-content:center; }
+.qr-dl a{ color:var(--ink-3); }

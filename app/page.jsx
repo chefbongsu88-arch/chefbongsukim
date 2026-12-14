@@ -4,7 +4,8 @@ import recipes from '../content/recipes.json';
 import naver from '../content/naver.json';
 const SHOW_NAVER = false;
 import { RecipeCard } from '../components/RecipeBits';
-import { SECTIONS, Card } from '../components/Collection';
+import { SECTIONS, Card, BOOK } from '../components/Collection';
+import bookRecipes from '../content/book-recipes.json';
 import { LangToggle, NavEffects } from '../components/LangProvider';
 import ContactForm from '../components/ContactForm';
 import HeroCarousel from '../components/HeroCarousel';
@@ -133,9 +134,9 @@ export default function Page() {
           <div className="work-grid">
             {[['dining', '프라이빗 다이닝', 'Private Dining', '지역 밥상을 바탕으로 한 계절 코스', 'Seasonal courses built on Korea\'s regional tables'],
               ['popups', '해외 팝업 · 협업', 'Pop-ups Abroad', '이비자에서 서울까지, 그리고 다음 도시', 'From Ibiza to Seoul, and the next city'],
-              ['book', '「김봉수의 ⅓」', 'The Book', '출간 전에 먼저 꺼내 놓는 이야기', 'Stories shared before the book']].map(([k, kr, en, dk, de]) => (
+              ['book', `「${BOOK.title}」`, 'The Book', '책 속 레시피와 출간 소식', 'Recipes from the book, and news']].map(([k, kr, en, dk, de]) => (
               <a className="work-tile" href={SECTIONS[k].base} key={k}>
-                <span className="n">{SECTIONS[k].items.length ? String(SECTIONS[k].items.length).padStart(2, '0') : '—'}</span>
+                <span className="n">{(k === 'book' ? SECTIONS[k].items.length + bookRecipes.length : SECTIONS[k].items.length) ? String(k === 'book' ? SECTIONS[k].items.length + bookRecipes.length : SECTIONS[k].items.length).padStart(2, '0') : '—'}</span>
                 <h3><T kr={kr} en={en} /></h3>
                 <p><T kr={dk} en={de} /></p>
                 <span className="more"><T kr="보기" en="View" /></span>

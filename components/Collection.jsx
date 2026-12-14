@@ -2,7 +2,13 @@
 import dining from '../content/dining.json';
 import popups from '../content/popups.json';
 import book from '../content/book.json';
+import bookRecipes from '../content/book-recipes.json';
+import site from '../content/site.json';
+
+// 책 제목은 Notion Site Settings의 "Book (책 제목)"에서 바뀜 (가제)
+export const BOOK = { title: site.book?.title || '삶이라는 요리에는 정해진 레시피가 없다', subtitle: site.book?.subtitle || '' };
 import { SubNav, Body } from './RecipeBits';
+import Comments from './Comments';
 
 export const SECTIONS = {
   dining: {
@@ -18,10 +24,10 @@ export const SECTIONS = {
     seo: '김봉수 셰프의 해외 팝업과 협업 기록 — 이비자, 서울, 그리고 다음 도시',
   },
   book: {
-    items: book, base: '/book', eyebrow: 'Book · 김봉수의 ⅓', title: '「김봉수의 ⅓」 출간 전 기록',
-    lead: '여든 해를 셋으로 나눈다면, 이 책은 그 첫 번째 삼분의 일이다. 대구의 가맥집에서 시작해 세계의 주방을 지나온 이야기를, 출간 전에 조금씩 꺼내 놓습니다.',
+    items: book, base: '/book', eyebrow: `Book${BOOK.subtitle ? ' · ' + BOOK.subtitle : ''}`, title: `「${BOOK.title}」`,
+    lead: '인생을 셋으로 나눈다면, 이 책은 그 첫 번째 삼분의 일이다. 대구의 가맥집에서 시작해 세계의 주방을 지나온 이야기와, 책 속 레시피를 이곳에 모아 둡니다.',
     empty: '곧 첫 이야기가 공개됩니다.',
-    seo: '김봉수 셰프의 자서전 「김봉수의 ⅓」 — 출간 전 비하인드와 소식',
+    seo: `김봉수 셰프의 책 「${BOOK.title}」 — 책 속 레시피와 출간 소식`,
   },
 };
 
@@ -40,6 +46,29 @@ export function Card({ base, it }) {
   );
 }
 
+// 책 레시피(QR) — 권별로 묶어서
+export function BookRecipeList() {
+  const vols = [...new Set(bookRecipes.map((r) => r.volume || '1권'))];
+  if (!bookRecipes.length) return null;
+  return (
+    <section className="wrap rc-list" id="recipes">
+      <p className="eyebrow center em">책 속 레시피 · Recipes from the book</p>
+      {vols.map((v) => (
+        <div key={v}>
+          {vols.length > 1 && <h2 className="center vol-title">{v}</h2>}
+          <div className="menu">{bookRecipes.filter((r) => (r.volume || '1권') === v).map((r) => (
+            <a key={r.slug} className="rc-card" href={`/book/recipes/${r.slug}`}>
+              {r.cover ? <div className="ph has"><img src={r.cover} alt={r.title} loading="lazy" /></div> : <div className="ph grain" data-shot={r.chapter}></div>}
+              <p className="rc-meta"><span>{r.volume}</span>{r.chapter && <span>{r.chapter}</span>}</p>
+              <h3>{r.title}</h3>
+              {r.intro && <p>{r.intro}</p>}
+            </a>))}</div>
+        </div>
+      ))}
+    </section>
+  );
+}
+
 export function ListPage({ k }) {
   const s = SECTIONS[k];
   return (
@@ -52,10 +81,13 @@ export function ListPage({ k }) {
           <h1 className="title-lg">{s.title}</h1>
           <p className="lead narrow">{s.lead}</p>
         </section>
+        {k === 'book' && <BookRecipeList />}
         <section className="wrap rc-list">
+          {k === 'book' && s.items.length > 0 && <p className="eyebrow center">출간 전 기록</p>}
           {s.items.length
             ? <div className="menu">{s.items.map((it) => <Card key={it.slug} base={s.base} it={it} />)}</div>
-            : <p className="center form-note">{s.empty}</p>}
+            : k !== 'book' && <p className="center form-note">{s.empty}</p>}
+          {k === 'book' && <Comments recipes={bookRecipes.map(({ slug, title }) => ({ slug, title }))} />}
           {k !== 'book' && <p className="center" style={{ marginTop: 48 }}><a className="btn" href="/#contact">문의하기 · Inquire</a></p>}
         </section>
       </main>

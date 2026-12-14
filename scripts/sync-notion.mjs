@@ -22,6 +22,7 @@ const DB = {
   dining: '427875b2-28fb-81b1-9466-e6d0b201a6a6',  // Private Dining — 코스
   popups: '427875b2-28fb-8167-9824-eb75643073ad',  // Pop-ups — 해외 팝업 기록
   book: '427875b2-28fb-817b-917c-cf7bc9965183',    // Book — 「김봉수의 ⅓」 출간 전 기록
+  bookRecipes: '436875b2-28fb-8164-88d6-dd1753849f03', // Book Recipes — 책 레시피 (QR)
 };
 const SETTINGS_PAGE = '3d7875b2-28fb-815d-97b8-eef4c06543c4';
 const ROOT = path.resolve(process.cwd());
@@ -245,7 +246,7 @@ async function main() {
     const kv = {}; const ig = [];
     for (const b of blocks.results) {
       if (b.type.startsWith('heading')) { section = get(b); continue; }
-      const t = get(b); const m = t.match(/^(헤드라인 KR|헤드라인 EN|KR|EN)\s*:\s*(.*)$/);
+      const t = get(b); const m = t.match(/^(헤드라인 KR|헤드라인 EN|KR|EN|제목|부제)\s*:\s*(.*)$/);
       if (m) { kv[`${section}|${m[1]}`] = m[2]; }
       // "Instagram" 제목 아래에 있는 게시물 링크(본문 또는 링크 속성) 수집
       if (/instagram/i.test(section)) {
@@ -261,6 +262,12 @@ async function main() {
     if (kv['Hero|헤드라인 EN']) site.headline.en = kv['Hero|헤드라인 EN'];
     if (kv['About|KR']) site.about.bio.kr = kv['About|KR'];
     if (kv['About|EN']) site.about.bio.en = kv['About|EN'];
+    // 책 제목: Site Settings의 "Book (책 제목)" 아래 '제목:' '부제:' 줄
+    const bookKey = Object.keys(kv).find((k) => /^Book\s*\(/.test(k) && k.endsWith('|제목'));
+    if (bookKey) {
+      const sec = bookKey.split('|')[0];
+      site.book = { title: kv[bookKey], subtitle: kv[`${sec}|부제`] || '' };
+    }
   }
 
   // Recipes — '홈페이지 공개'에 체크한 것만, 기록일 최신순
@@ -286,6 +293,29 @@ async function main() {
     }
   } catch (e) { console.warn('[sync] 레시피 동기화 실패 — 저장된 recipes.json 사용', e?.code || e?.message); }
   if (recipes) fs.writeFileSync(path.join(CONTENT, 'recipes.json'), JSON.stringify(recipes, null, 2));
+
+  // 책 레시피(QR) — '홈페이지 공개'에 체크한 것만. 주소(slug)는 Notion '주소' 칸 그대로(인쇄된 QR과 연결되므로 자동 생성하지 않음)
+  try {
+    const rows = await queryAll(DB.bookRecipes, [{ property: '순서', direction: 'ascending' }]);
+    const prevList = (() => { try { return JSON.parse(fs.readFileSync(path.join(CONTENT, 'book-recipes.json'), 'utf8')); } catch { return []; } })();
+    const items = []; const seen = new Set();
+    for (const r of rows) {
+      const p = r.properties; if (!chk(p['홈페이지 공개'])) continue;
+      const s = text(p['주소']).toLowerCase();
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s) || seen.has(s)) { console.warn(`[sync] 책 레시피 주소가 비었거나 잘못됨/중복: "${s}" — 건너뜀`); continue; }
+      seen.add(s);
+      const id = r.id.replace(/-/g, '').slice(-12);
+      const body = await recipeBody(r.id, 'br-' + id);
+      const cover = (await saveFile(p['대표 사진'], 'br-' + id + '-cover')) || body.find((x) => x.t === 'img')?.src || null;
+      items.push({ slug: s, title: text(p['요리명']), volume: sel(p['권']) || '1권', chapter: text(p['장']), intro: text(p['한 줄 소개']), printed: chk(p['QR 인쇄됨']), cover, body });
+    }
+    // 안전장치: 이미 인쇄된(QR 인쇄됨) 레시피가 이번에 빠졌으면 예전 내용을 그대로 남겨 QR이 죽지 않게 한다
+    for (const old of prevList) {
+      if (old.printed && !seen.has(old.slug)) { console.warn(`[sync] 인쇄된 레시피 "${old.slug}"가 Notion에서 빠짐 — 예전 내용 유지`); items.push(old); }
+    }
+    fs.writeFileSync(path.join(CONTENT, 'book-recipes.json'), JSON.stringify(items, null, 2));
+    console.log('[sync] 책 레시피', items.length);
+  } catch (e) { console.warn('[sync] 책 레시피 동기화 실패 — 저장된 book-recipes.json 사용', e?.code || e?.message); }
 
   // 프라이빗 다이닝 · 해외 팝업 · 책 — 같은 방식(Notion 페이지 본문을 그대로 옮김)
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); // 한국 날짜
