@@ -306,7 +306,8 @@ async function main() {
       seen.add(s);
       const id = r.id.replace(/-/g, '').slice(-12);
       const body = await recipeBody(r.id, 'br-' + id);
-      const cover = (await saveFile(p['대표 사진'], 'br-' + id + '-cover')) || body.find((x) => x.t === 'img')?.src || null;
+      const localPhoto = fs.existsSync(path.join('public', 'book-photos', s + '.jpg')) ? `/book-photos/${s}.jpg` : null; // Notion에 사진이 없으면 저장소 사진 사용
+      const cover = (await saveFile(p['대표 사진'], 'br-' + id + '-cover')) || localPhoto || body.find((x) => x.t === 'img')?.src || null;
       items.push({ slug: s, title: text(p['요리명']), volume: sel(p['권']) || '1권', chapter: text(p['장']), intro: text(p['한 줄 소개']), printed: chk(p['QR 인쇄됨']), cover, body });
     }
     // 안전장치: 이미 인쇄된(QR 인쇄됨) 레시피가 이번에 빠졌으면 예전 내용을 그대로 남겨 QR이 죽지 않게 한다
