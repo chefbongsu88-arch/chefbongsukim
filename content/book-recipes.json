@@ -652,6 +652,17 @@
             }
           ]
         ]
+      },
+      {
+        "t": "p",
+        "c": [
+          {
+            "text": "▶ 만드는 영상 보기 (유튜브)",
+            "b": true,
+            "i": false,
+            "href": "https://www.youtube.com/watch?v=f_Q1me7qWiI&t=126s"
+          }
+        ]
       }
     ]
   }
