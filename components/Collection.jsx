@@ -82,7 +82,7 @@ export function ListPage({ k }) {
           <p className="lead narrow">{s.lead}</p>
         </section>
         {k === 'book' && <BookRecipeList />}
-        {k === 'book' && <p className="center" style={{ marginTop: 32 }}><a className="btn" href="/book/how-i-wrote">AI와 함께 책을 쓴 순서 보기</a></p>}
+        {k === 'book' && <p className="center" style={{ marginTop: 32 }}><a className="btn" href="/book/how-i-wrote">책을 쓰며 AI에게 맡긴 일</a></p>}
         <section className="wrap rc-list">
           {k === 'book' && s.items.length > 0 && <p className="eyebrow center">출간 전 기록</p>}
           {s.items.length
