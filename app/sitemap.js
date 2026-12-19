@@ -10,6 +10,7 @@ export default function sitemap(){
     { url: `${base}/recipes`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     ...recipes.map((r) => ({ url: `${base}/recipes/${r.slug}`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 })),
   ];
+  out.push({ url: `${base}/book/how-i-wrote`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 });
   for (const r of bookRecipes) out.push({ url: `${base}/book/recipes/${r.slug}`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 });
   for (const s of Object.values(SECTIONS)) {
     out.push({ url: `${base}${s.base}`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 });

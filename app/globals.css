@@ -310,3 +310,15 @@ a.more{ text-decoration:none; }
 .cm-hp{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
 .qr-dl{ margin:8px 0 40px; font-family:var(--sans); font-size:.66rem; letter-spacing:.14em; color:var(--ink-3); display:flex; gap:12px; justify-content:center; }
 .qr-dl a{ color:var(--ink-3); }
+
+/* 책 쓰기 안내 (/book/how-i-wrote) */
+.hw-step{ margin-top:56px; padding-top:22px; border-top:1px solid var(--line); }
+.hw-step h2{ font-family:var(--serif-kr); font-weight:400; font-size:1.35rem; margin-top:6px; border:0; padding:0; }
+.hw-n{ font-family:var(--sans); font-size:.7rem; letter-spacing:.2em; color:var(--ember); }
+.hw .rc-ol li{ margin-top:8px; }
+.hw-note{ font-size:.92rem; color:var(--ink-2); padding:12px 14px; border-left:2px solid var(--ember); background:rgba(0,0,0,.03); }
+.hw-todo{ color:#c0392b; font-weight:500; }
+.cb{ margin-top:20px; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+.cb-head{ display:flex; justify-content:space-between; align-items:center; padding:8px 12px; font-family:var(--sans); font-size:.78rem; color:var(--ink-2); border-bottom:1px solid var(--line); gap:12px; }
+.cb-head button{ font:inherit; font-weight:600; color:#fff; background:var(--ember); border:0; border-radius:4px; padding:6px 12px; cursor:pointer; white-space:nowrap; }
+.cb pre{ margin:0; padding:14px; white-space:pre-wrap; word-break:keep-all; font-family:var(--sans); font-size:.86rem; line-height:1.7; max-height:340px; overflow:auto; }
