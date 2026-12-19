@@ -88,7 +88,7 @@ export default function HowIWrote() {
               <li><a href="#setup">AI는 어떻게 설정했나요?</a></li>
               <li><a href="#ask">실제로는 뭐라고 물어봤나요?</a></li>
               <li><a href="#voice">AI가 고치면 내 말투가 사라지지 않나요?</a></li>
-              <li><a href="#publisher">출판사는 어떻게 찾았나요?</a></li>
+              <li><a href="#publisher">출판사와는 어떻게 진행됐나요?</a></li>
               <li><a href="#proof">교정지가 오면 뭘 하나요? 사진이나 실명은요?</a></li>
             </ol>
 
@@ -158,9 +158,8 @@ export default function HowIWrote() {
 
             
 
-            <QA id="publisher" q="출판사는 어떻게 찾았나요?">
-              <p className="hw-todo">[출판사를 어떻게 알게 되어 처음 연락했는지 — 봉수 님이 채울 자리]</p>
-              <p>원고를 보낸 뒤로는 이렇게 진행됐다.</p>
+            <QA id="publisher" q="출판사와는 어떻게 진행됐나요?">
+              <p>원고를 출판사에 보낸 뒤로는 이렇게 진행됐다.</p>
               <ol className="rc-ol">
                 <li>출판사에서 원고에 대한 서면 리뷰와 출판 제안을 받았다.</li>
                 <li>직접 만나서 책의 방향과 제목을 이야기했다.</li>
