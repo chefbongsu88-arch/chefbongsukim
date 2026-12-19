@@ -322,3 +322,7 @@ a.more{ text-decoration:none; }
 .cb-head{ display:flex; justify-content:space-between; align-items:center; padding:8px 12px; font-family:var(--sans); font-size:.78rem; color:var(--ink-2); border-bottom:1px solid var(--line); gap:12px; }
 .cb-head button{ font:inherit; font-weight:600; color:#fff; background:var(--ember); border:0; border-radius:4px; padding:6px 12px; cursor:pointer; white-space:nowrap; }
 .cb pre{ margin:0; padding:14px; white-space:pre-wrap; word-break:keep-all; font-family:var(--sans); font-size:.86rem; line-height:1.7; max-height:340px; overflow:auto; }
+.hw-toc{ margin-top:28px; padding:16px 18px 16px 2.2em; border:1px solid var(--line); border-radius:6px; font-size:.95rem; }
+.hw-toc li{ margin-top:6px; }
+.hw-toc a{ color:inherit; text-decoration:none; border-bottom:1px solid var(--line); }
+.hw-step{ scroll-margin-top:90px; }
