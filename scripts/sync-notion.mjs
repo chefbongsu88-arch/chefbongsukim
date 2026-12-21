@@ -234,7 +234,7 @@ async function main() {
       const divider = blocks.results.findIndex((b) => b.type === 'divider');
       const before = blocks.results.slice(0, divider < 0 ? undefined : divider).filter((b) => b.type === 'paragraph').map(para).join('\n\n');
       const after = divider < 0 ? '' : blocks.results.slice(divider + 1).filter((b) => b.type === 'paragraph').map(para).join('\n\n');
-      items.push({ date: dateFmt(dateStart(p['Date'])), kr: text(p['Title (KR)']), en: text(p['Title (EN)']), body: { kr: before, en: after || before } });
+      items.push({ added: r.created_time.slice(0, 10), date: dateFmt(dateStart(p['Date'])), kr: text(p['Title (KR)']), en: text(p['Title (EN)']), body: { kr: before, en: after || before } });
     }
     if (items.length) lists.journal = items;
   }
@@ -283,7 +283,7 @@ async function main() {
       const body = await recipeBody(r.id, 'rc-' + id);
       const cover = (await saveFile(p['대표 사진'], 'rc-' + id + '-cover')) || body.find((x) => x.t === 'img')?.src || body.find((x) => x.t === 'gallery')?.imgs[0] || null;
       recipes.push({
-        slug: id, title, kind: sel(p['글 종류']) || '레시피', region: sel(p['지역']),
+        slug: id, added: r.created_time.slice(0, 10), title, kind: sel(p['글 종류']) || '레시피', region: sel(p['지역']),
         seasons: (p['계절']?.multi_select || []).map((o) => o.name),
         ingredients: (p['주재료']?.multi_select || []).map((o) => o.name),
         intro: text(p['한 줄 소개']), learnedFrom: text(p['배운 곳·사람']),
@@ -346,7 +346,7 @@ async function main() {
         const body = await recipeBody(r.id, `${c.key}-${id}`);
         const cover = (await saveFile(p['대표 사진'], `${c.key}-${id}-cover`)) || body.find((x) => x.t === 'img')?.src || body.find((x) => x.t === 'gallery')?.imgs[0] || null;
         const m = c.map(p);
-        items.push({ slug: id, ...m, meta: m.meta.filter(Boolean), cover, body });
+        items.push({ slug: id, added: r.created_time.slice(0, 10), ...m, meta: m.meta.filter(Boolean), cover, body });
       }
       fs.writeFileSync(path.join(CONTENT, c.file), JSON.stringify(items, null, 2));
       counts[c.key] = items.length;

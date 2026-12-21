@@ -10,6 +10,7 @@ import { LangToggle, NavEffects } from '../components/LangProvider';
 import ContactForm from '../components/ContactForm';
 import HeroCarousel from '../components/HeroCarousel';
 import Script from 'next/script';
+import Updates from '../components/Updates';
 
 export const revalidate = 600;
 
@@ -64,6 +65,8 @@ export default function Page() {
           <p className="role">{s.credentials.map((c) => <span key={c}>{c}</span>)}</p>
           <HeroCarousel photos={(s.heroPhotos && s.heroPhotos.length) ? s.heroPhotos : [s.portrait]} />
         </section>
+
+        <Updates />
 
         {/* VOICE */}
         <section className="voice wrap center" id="voice">
