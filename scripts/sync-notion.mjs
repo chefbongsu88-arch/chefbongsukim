@@ -102,7 +102,7 @@ async function saveUrl(src, name) {
       buf = Buffer.from(await convert({ buffer: buf, format: 'JPEG', quality: 0.82 }));
       ext = 'jpg';
     } else {
-      ext = (clean.match(/\.(jpe?g|png|webp|gif)$/i) || [, 'jpg'])[1].toLowerCase();
+      ext = (clean.match(/\.(jpe?g|png|webp|gif|mp4|mov|webm)$/i) || [, 'jpg'])[1].toLowerCase();
     }
     fs.writeFileSync(path.join(IMG_DIR, `${name}.${ext}`), buf);
     return `/notion/${name}.${ext}`;
@@ -156,6 +156,13 @@ async function recipeBody(pageId, slugBase) {
         const src = v.file?.url || v.external?.url; if (!src) break;
         const saved = await saveUrl(src, `${slugBase}-${++imgN}`);
         if (saved) out.push({ t: 'img', src: saved, cap: plain(v.caption) });
+        break;
+      }
+      case 'video': {
+        // Notion에 올린 영상 파일만 (유튜브 등 외부 링크는 건너뜀)
+        const src = v.file?.url; if (!src) break;
+        const saved = await saveUrl(src, `${slugBase}-v${++imgN}`);
+        if (saved) out.push({ t: 'video', src: saved, cap: plain(v.caption) });
         break;
       }
       default: break; // callout, divider, 회의록 등은 건너뜀
