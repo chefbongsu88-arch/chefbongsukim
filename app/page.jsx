@@ -63,6 +63,9 @@ export default function Page() {
           <h1>{s.name.en}<span className="kr">{s.name.kr}</span></h1>
           <p className="thesis narrow"><T {...s.headline} /></p>
           <p className="role">{s.credentials.map((c) => <span key={c}>{c}</span>)}</p>
+          <p style={{ marginTop: 22 }}>
+            <a className="more" style={{ letterSpacing: ".04em" }} href="/book"><T kr={`「${BOOK.title}」 · 2027년 초`} en="The book · early 2027" /></a>
+          </p>
           <HeroCarousel photos={(s.heroPhotos && s.heroPhotos.length) ? s.heroPhotos : [s.portrait]} />
         </section>
 
