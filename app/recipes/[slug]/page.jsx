@@ -1,5 +1,5 @@
 import recipes from '../../../content/recipes.json';
-import { SubNav, Meta, Body, RecipeCard } from '../../../components/RecipeBits';
+import { SubNav, Meta, Body } from '../../../components/RecipeBits';
 import { notFound } from 'next/navigation';
 
 export const dynamicParams = false;
@@ -44,12 +44,22 @@ export default function Recipe({ params }) {
           {r.cover && <div className="rc-cover ph has"><img src={r.cover} alt={r.title} /></div>}
           <div className="rc-body narrow"><Body blocks={r.body.filter((b) => !(b.t === 'img' && b.src === r.cover))} /></div>
           {r.youtube && <p className="center" style={{ marginTop: 40 }}><a className="more" href={r.youtube} target="_blank" rel="noopener">영상으로 보기 ↗</a></p>}
+          <p className="rc-end" aria-hidden="true"><span>끝</span></p>
         </article>
         {others.length > 0 && (
-          <section className="wrap rc-list">
-            <p className="eyebrow center">다른 지역 밥상</p>
-            <div className="menu">{others.map((o) => <RecipeCard key={o.slug} r={o} />)}</div>
-          </section>
+          <aside className="rc-more" aria-label="다른 지역 밥상">
+            <div className="rc-more-in">
+              <p className="rc-more-top">여기부터는 다른 글</p>
+              <h2>다른 지역 밥상</h2>
+              <ul>{others.map((o) => (
+                <li key={o.slug}><a href={`/recipes/${o.slug}`}>
+                  {o.cover ? <img src={o.cover} alt="" loading="lazy" /> : <span className="ph grain" />}
+                  <span className="tx"><small>{[o.region, o.date].filter(Boolean).join(' · ')}</small><b>{o.title}</b></span>
+                </a></li>
+              ))}</ul>
+              <p className="rc-more-all"><a className="more" href="/recipes">지역 밥상 모두 보기 →</a></p>
+            </div>
+          </aside>
         )}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </main>

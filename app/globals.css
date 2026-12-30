@@ -340,3 +340,24 @@ a.more{ text-decoration:none; }
 .u-new{ font-style:normal; margin-left:10px; padding:1px 6px; border:1px solid var(--ember); color:var(--ember); font-size:.6rem; letter-spacing:.14em; }
 .u-title{ display:block; margin-top:4px; font-size:1rem; line-height:1.5; }
 .updates + section{ border-top:1px solid var(--line); }
+
+  /* 레시피 글의 끝과 '다른 지역 밥상' 구분 */
+  .rc-end{ display:flex; align-items:center; gap:18px; max-width:40rem; margin:clamp(56px, 8vw, 88px) auto 0; color:var(--ink-3); font-size:.85rem; }
+  .rc-end::before, .rc-end::after{ content:""; flex:1; border-top:1px solid var(--line); }
+  .rc-more{ background:var(--photo); padding:clamp(48px, 7vw, 76px) var(--edge); }
+  .rc-more-in{ max-width:40rem; margin:0 auto; }
+  .rc-more-top{ font-size:.85rem; color:var(--ember); }
+  .rc-more h2{ font-size:1.35rem; margin-top:4px; }
+  .rc-more li{ border-top:1px solid var(--ink-3); }
+  .rc-more ul{ margin-top:22px; border-bottom:1px solid var(--ink-3); }
+  .rc-more li a{ display:flex; gap:16px; align-items:center; padding:14px 0; text-decoration:none; }
+  .rc-more li img, .rc-more li .ph{ flex:none; width:76px; height:76px; aspect-ratio:1; object-fit:cover; border-radius:8px; display:block; }
+  .rc-more .tx{ display:block; min-width:0; }
+  .rc-more small{ display:block; font-size:.78rem; color:var(--ink-2); }
+  .rc-more b{ display:block; font-weight:400; font-size:1rem; line-height:1.5; word-break:keep-all; }
+  .rc-more li a:hover b{ color:var(--ember); }
+  .rc-more-all{ margin-top:24px; }
+  /* 휴대폰 상단 메뉴가 두 줄로 깨지지 않게 */
+  .sublinks a{ white-space:nowrap; }
+  @media (max-width:560px){ .nav .brand{ white-space:nowrap; } .nav-inner:has(.sublinks) .brand small{ display:none; } .sublinks{ gap:14px !important; } .sublinks a{ letter-spacing:.02em !important; } }
+  @media (min-width:360px) and (max-width:560px){ .sublinks a{ font-size:.74rem !important; } .sublinks{ gap:13px !important; } }
