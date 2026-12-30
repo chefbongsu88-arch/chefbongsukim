@@ -8,7 +8,7 @@ export const metadata = {
 };
 
 export default function Recipes() {
-  const regions = [...new Set(recipes.map((r) => r.region).filter(Boolean))];
+  const regions = [...new Set(recipes.map((r) => r.region).filter((x) => x && x !== '기타'))];
   return (
     <>
       <SubNav />

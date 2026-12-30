@@ -361,3 +361,12 @@ a.more{ text-decoration:none; }
   .sublinks a{ white-space:nowrap; }
   @media (max-width:560px){ .nav .brand{ white-space:nowrap; } .nav-inner:has(.sublinks) .brand small{ display:none; } .sublinks{ gap:14px !important; } .sublinks a{ letter-spacing:.02em !important; } }
   @media (min-width:360px) and (max-width:560px){ .sublinks a{ font-size:.74rem !important; } .sublinks{ gap:13px !important; } }
+  /* 눌러서 보는 세로 릴스 */
+  .rc-reel{ max-width:360px; margin-inline:auto; }
+  .rc-reel video{ width:100%; aspect-ratio:9/16; display:block; background:#000; border-radius:12px; }
+  /* 한글 단어가 줄 끝에서 잘리지 않게 */
+  body{ word-break:keep-all; overflow-wrap:break-word; }
+  /* 상세 글 첫 줄이 상단 메뉴에 붙지 않게 */
+  article.rc.wrap{ padding-top:clamp(36px, 6vw, 72px); padding-bottom:clamp(40px, 6vw, 72px); }
+  /* 한국어 화면의 출연·인정에 영어가 겹쳐 나오지 않게 */
+  body:not(.en) .press-item .t-en{ display:none; }

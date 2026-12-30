@@ -160,9 +160,13 @@ async function recipeBody(pageId, slugBase) {
       }
       case 'video': {
         // Notion에 올린 영상 파일만 (유튜브 등 외부 링크는 건너뜀)
-        const src = v.file?.url; if (!src) break;
+        // 단, 이 사이트의 /media/ 에 올려 둔 영상 주소는 쓴다. 같은 이름의 .jpg가 있으면 '눌러서 보는 릴스'로 보여준다
+        const ownVideo = /^https?:\/\/(www\.)?chefbongsukim\.com\/media\//.test(v.external?.url || '') ? v.external.url : null;
+        const src = v.file?.url || ownVideo; if (!src) break;
         const saved = await saveUrl(src, `${slugBase}-v${++imgN}`);
-        if (saved) out.push({ t: 'video', src: saved, cap: plain(v.caption) });
+        const poster = saved?.startsWith('/media/') ? saved.replace(/\.\w+$/, '.jpg') : null;
+        const hasPoster = poster && fs.existsSync(path.join(process.cwd(), 'public', poster));
+        if (saved) out.push({ t: 'video', src: saved, cap: plain(v.caption), poster: hasPoster ? poster : undefined });
         break;
       }
       default: break; // callout, divider, 회의록 등은 건너뜀

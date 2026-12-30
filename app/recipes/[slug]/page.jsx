@@ -54,7 +54,7 @@ export default function Recipe({ params }) {
               <ul>{others.map((o) => (
                 <li key={o.slug}><a href={`/recipes/${o.slug}`}>
                   {o.cover ? <img src={o.cover} alt="" loading="lazy" /> : <span className="ph grain" />}
-                  <span className="tx"><small>{[o.region, o.date].filter(Boolean).join(' · ')}</small><b>{o.title}</b></span>
+                  <span className="tx"><small>{[o.region === '기타' ? '' : o.region, o.date].filter(Boolean).join(' · ')}</small><b>{o.title}</b></span>
                 </a></li>
               ))}</ul>
               <p className="rc-more-all"><a className="more" href="/recipes">지역 밥상 모두 보기 →</a></p>
