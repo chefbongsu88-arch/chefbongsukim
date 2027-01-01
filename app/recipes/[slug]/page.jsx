@@ -1,5 +1,6 @@
 import recipes from '../../../content/recipes.json';
 import { SubNav, Meta, Body } from '../../../components/RecipeBits';
+import { Story, storyOf } from '../../../components/Story';
 import { notFound } from 'next/navigation';
 
 export const dynamicParams = false;
@@ -10,7 +11,8 @@ export function generateStaticParams() {
 export function generateMetadata({ params }) {
   const r = recipes.find((x) => x.slug === params.slug);
   if (!r) return {};
-  const title = `${r.title} — 김봉수 셰프의 지역 밥상`;
+  const f = storyOf(r.slug);
+  const title = f ? `${f.hook.kr} — ${f.dish.kr} · 김봉수` : `${r.title} — 김봉수 셰프의 지역 밥상`;
   return {
     title, description: r.intro,
     alternates: { canonical: `/recipes/${r.slug}` },
@@ -21,6 +23,7 @@ export function generateMetadata({ params }) {
 export default function Recipe({ params }) {
   const r = recipes.find((x) => x.slug === params.slug);
   if (!r) notFound();
+  const f = storyOf(r.slug);
   const others = recipes.filter((x) => x.slug !== r.slug).slice(0, 3);
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'Recipe', name: r.title, description: r.intro,
@@ -32,7 +35,7 @@ export default function Recipe({ params }) {
     <>
       <SubNav />
       <main>
-        <article className="rc wrap">
+        {f ? <Story r={r} f={f} /> : <article className="rc wrap">
           <header className="center">
             <p className="eyebrow em"><a href="/recipes">지역 밥상</a></p>
             <span className="dash"></span>
@@ -45,8 +48,8 @@ export default function Recipe({ params }) {
           <div className="rc-body narrow"><Body blocks={r.body.filter((b) => !(b.t === 'img' && b.src === r.cover))} /></div>
           {r.youtube && <p className="center" style={{ marginTop: 40 }}><a className="more" href={r.youtube} target="_blank" rel="noopener">영상으로 보기 ↗</a></p>}
           <p className="rc-end" aria-hidden="true"><span>끝</span></p>
-        </article>
-        {others.length > 0 && (
+        </article>}
+        {!f && others.length > 0 && (
           <aside className="rc-more" aria-label="다른 지역 밥상">
             <div className="rc-more-in">
               <p className="rc-more-top">여기부터는 다른 글</p>

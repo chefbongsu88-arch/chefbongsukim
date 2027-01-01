@@ -1,0 +1,15 @@
+{
+  "week": "ccc126482bd8",
+  "stories": {
+    "ccc126482bd8": {
+      "hook": { "kr": "미역국 간은 왜 맨 끝에 맞출까", "en": "Why does the seasoning go in last?" },
+      "dish": { "kr": "통영 물미역국", "en": "Fresh seaweed soup, Tongyeong" },
+      "tease": { "kr": "\"생미역 가꼬 미역국 끓이면 맛있다.\" 통영 멍게가 어무이가 빨간 도마에 생미역을 올려놓고 썰기 시작하셨다.", "en": "At Meongge-ga in Tongyeong, the cook lays fresh seaweed on a red board and starts to cut." },
+      "place": "통영 멍게가",
+      "learn": "간 맞추는 때",
+      "coverCaption": "생미역을 먹기 좋게 썬다.",
+      "oldCoverAfter": "참기름",
+      "next": "ed386ec3fa1c"
+    }
+  }
+}

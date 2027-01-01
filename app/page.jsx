@@ -10,6 +10,7 @@ import { LangToggle, NavEffects } from '../components/LangProvider';
 import ContactForm from '../components/ContactForm';
 import HeroCarousel from '../components/HeroCarousel';
 import Script from 'next/script';
+import { WeekStory } from '../components/Story';
 import Updates from '../components/Updates';
 
 export const revalidate = 600;
@@ -68,6 +69,8 @@ export default function Page() {
           </p>
           <HeroCarousel photos={(s.heroPhotos && s.heroPhotos.length) ? s.heroPhotos : [s.portrait]} />
         </section>
+
+        <WeekStory />
 
         <Updates />
 
