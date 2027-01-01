@@ -50,11 +50,6 @@ export default function BookRecipe({ params }) {
               </a>))}</div>
           </section>
         )}
-        <p className="center qr-dl">
-          <span>인쇄용 QR</span>
-          <a href={`/qr/${r.slug}.svg`} download>SVG</a>
-          <a href={`/qr/${r.slug}.png`} download>PNG</a>
-        </p>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </main>
       <footer><div className="sig">김봉수</div><p className="fine">© {new Date().getFullYear()} Bongsu Kim · chefbongsukim.com</p></footer>

@@ -216,10 +216,11 @@ async function main() {
       if (urlInDesc) {
         const href = urlInDesc[0];
         const isVideo = /youtube\.com|youtu\.be|vimeo\.com/.test(href);
+        const isInsta = /instagram\.com/.test(href);
         const isOwn = /chefbongsukim\.com/.test(href); // 내 사이트 안 기록(팝업 상세 등)
         link = prev?.link?.href === href ? prev.link : isOwn
           ? { href: href.replace(/^https?:\/\/(www\.)?chefbongsukim\.com/, '') || '/', kr: '기록 보기 →', en: 'Read the story →' }
-          : { href, kr: isVideo ? '영상 보기 ↗' : '기사 보기 ↗', en: isVideo ? 'Watch ↗' : 'Read the article ↗' };
+          : { href, kr: isVideo ? '영상 보기 ↗' : isInsta ? '인스타그램 보기 ↗' : '기사 보기 ↗', en: isVideo ? 'Watch ↗' : isInsta ? 'View on Instagram ↗' : 'Read the article ↗' };
       }
       // 유형 표기: 기존 표기(Netflix/TV…)가 있으면 유지, 없으면 Notion 유형을 영문 태그로
       const TYPE_EN = { '기사': 'Press', '대회': 'Competition', '콜라보': 'Project', '출연·강연': 'TV', '팝업': 'Pop-up', '케이터링': 'Catering', '워크숍': 'Workshop' };

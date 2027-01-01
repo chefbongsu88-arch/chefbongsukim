@@ -139,13 +139,14 @@ export default function Page() {
           </div>
           <div className="work-grid">
             {[['dining', '프라이빗 다이닝', 'Private Dining', '지역 밥상을 바탕으로 한 계절 코스', 'Seasonal courses built on Korea\'s regional tables'],
-              ['popups', '해외 팝업 · 협업', 'Pop-ups Abroad', '이비자에서 서울까지, 그리고 다음 도시', 'From Ibiza to Seoul, and the next city'],
-              ['book', `「${BOOK.title}」`, 'The Book', '책 속 레시피와 출간 소식', 'Recipes from the book, and news']].map(([k, kr, en, dk, de]) => (
-              <a className="work-tile" href={SECTIONS[k].base} key={k}>
-                <span className="n">{(k === 'book' ? SECTIONS[k].items.length + bookRecipes.length : SECTIONS[k].items.length) ? String(k === 'book' ? SECTIONS[k].items.length + bookRecipes.length : SECTIONS[k].items.length).padStart(2, '0') : '—'}</span>
+              ['menu', '메뉴 개발', 'Menu Development', '식당의 주방과 계절에 맞는 메뉴를 함께 만듭니다', 'Menus built for your kitchen and your season'],
+              ['popups', '팝업 · 협업', 'Pop-ups', '하노이, 자카르타, 부안, 그리고 다음 도시', 'Hanoi, Jakarta, Buan, and the next city'],
+              ['book', `「${BOOK.title}」`, 'The Book', '책 속 레시피와 출간 소식', 'Recipes from the book, and news']].map(([k, kr, en, dk, de], i) => (
+              <a className="work-tile" href={k === 'menu' ? '#contact' : SECTIONS[k].base} key={k}>
+                <span className="n">{String(i + 1).padStart(2, '0')}</span>
                 <h3><T kr={kr} en={en} /></h3>
                 <p><T kr={dk} en={de} /></p>
-                <span className="more"><T kr="보기" en="View" /></span>
+                <span className="more">{k === 'menu' ? <T kr="문의하기" en="Inquire" /> : <T kr="보기" en="View" />}</span>
               </a>
             ))}
           </div>
@@ -215,9 +216,9 @@ export default function Page() {
         {SECTIONS.popups.items.length > 0 && (
           <section className="home-recipes wrap" id="popups">
             <div className="center">
-              <p className="eyebrow em"><T kr="해외 팝업" en="Pop-ups Abroad" /></p>
+              <p className="eyebrow em"><T kr="팝업" en="Pop-ups" /></p>
               <span className="dash"></span>
-              <h2 className="title"><T kr="다른 나라 주방에서 차린 한식" en="Korean tables set in kitchens abroad" /></h2>
+              <h2 className="title"><T kr="다른 도시, 다른 주방에서 차린 한식" en="Korean tables set in other kitchens" /></h2>
             </div>
             <div className="menu">{SECTIONS.popups.items.slice(0, 3).map((it) => <Card key={it.slug} base={SECTIONS.popups.base} it={it} />)}</div>
             <p className="center" style={{ marginTop: 40 }}><a className="more" href="/popups"><T kr="전체 보기" en="See all" /></a></p>

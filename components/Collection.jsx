@@ -19,9 +19,9 @@ export const SECTIONS = {
   },
   popups: {
     items: popups, base: '/popups', eyebrow: 'Pop-ups & Collaborations', title: '팝업 · 협업 기록',
-    lead: '이비자에서, 서울에서, 그리고 다음 도시에서. 한국 음식을 처음 맛보는 사람들과 함께한 자리의 기록입니다. 해외 팝업과 협업 제안은 언제든 열려 있습니다.',
+    lead: '하노이에서, 자카르타에서, 부안에서, 그리고 다음 도시에서. 한국 음식을 처음 맛보는 사람들과 함께한 자리의 기록입니다. 해외 팝업과 협업 제안은 언제든 열려 있습니다.',
     empty: '기록을 정리하고 있습니다.',
-    seo: '김봉수 셰프의 해외 팝업과 협업 기록 — 이비자, 서울, 그리고 다음 도시',
+    seo: '김봉수 셰프의 팝업과 협업 기록 — 하노이, 자카르타, 부안, 그리고 다음 도시',
   },
   book: {
     items: book, base: '/book', eyebrow: `Book${BOOK.subtitle ? ' · ' + BOOK.subtitle : ''}`, title: `「${BOOK.title}」`,
@@ -84,7 +84,7 @@ export function ListPage({ k }) {
         {k === 'book' && <BookRecipeList />}
         {k === 'book' && <p className="center" style={{ marginTop: 32 }}><a className="btn" href="/book/how-i-wrote">책을 쓰며 AI에게 맡긴 일</a></p>}
         <section className="wrap rc-list">
-          {k === 'book' && s.items.length > 0 && <p className="eyebrow center">출간 전 기록</p>}
+          {k === 'book' && s.items.length > 0 && <p className="eyebrow center" style={{ marginTop: 56 }}>출간 전 기록</p>}
           {s.items.length
             ? <div className="menu">{s.items.map((it) => <Card key={it.slug} base={s.base} it={it} />)}</div>
             : k !== 'book' && <p className="center form-note">{s.empty}</p>}
