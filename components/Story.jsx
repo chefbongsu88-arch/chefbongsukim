@@ -100,7 +100,7 @@ export function Story({ r, f }) {
   );
 }
 
-// 첫 화면 '이번 주 한 편'
+// 첫 화면 '요즘 한 편'
 export function WeekStory() {
   const f = features.stories[features.week];
   const r = recipes.find((x) => x.slug === features.week);
@@ -108,11 +108,11 @@ export function WeekStory() {
   const cover = coverOf(r, f);
   const L = ({ v }) => <><span className="t-kr">{v.kr}</span><span className="t-en">{v.en}</span></>;
   return (
-    <section className="wk" aria-label="이번 주 한 편">
+    <section className="wk" aria-label="요즘 한 편">
       <a href={`/recipes/${r.slug}`}>
         {cover && <img src={cover} alt={r.title} />}
         <span className="wk-tx">
-          <small><L v={{ kr: '이번 주 한 편', en: 'This week' }} /> · <L v={f.dish} /></small>
+          <small><L v={{ kr: '요즘 한 편', en: 'Lately' }} /> · <L v={f.dish} /></small>
           <b><L v={f.hook} /></b>
           <i><L v={f.tease} /></i>
           <em><L v={{ kr: '이어서 읽기 →', en: 'Read on →' }} /></em>
